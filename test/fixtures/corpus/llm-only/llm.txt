@@ -1,0 +1,3 @@
+# Root instructions
+
+This is selected when a corpus has no root README.md.

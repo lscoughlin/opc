@@ -1,0 +1,50 @@
+{
+  "config": {
+    "access_policy": {
+      "allowed_identities": [],
+      "mode": "mutual_tls"
+    },
+    "http": {
+      "allowed_origins": [
+        "https://agent.example"
+      ],
+      "bind_address": "10.0.0.2",
+      "max_body_bytes": 1048576,
+      "max_handlers": 32,
+      "max_header_bytes": 16384,
+      "origin_policy": "allow_list",
+      "port": 8443
+    },
+    "indexes": [
+      {
+        "allowed": true,
+        "bundle_directory": "knowledge/manual",
+        "description": "Fixture corpus",
+        "expected_bundle_digest": "d6044b1b4386ffb2c46cc5d93fad9cc8f69af5410e276192227c2fd1d77d644e",
+        "name": "manual"
+      }
+    ],
+    "limits": {
+      "max_detached_sse": 8,
+      "max_in_flight": 8,
+      "max_inference_in_flight": 2,
+      "max_input_json_bytes": 1048576,
+      "max_query_bytes": 8192,
+      "max_response_json_bytes": 8388608,
+      "max_sse_queue_bytes": 8388640,
+      "request_timeout_ms": 30000,
+      "shutdown_drain_timeout_ms": 5000
+    },
+    "models": [
+      {
+        "directory": "models/fixture",
+        "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tokenizer_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "schema_version": "opc.runtime/1",
+    "semantic_readiness": "required",
+    "transport": "http"
+  },
+  "expected_error": "mutual_tls_configuration_required"
+}

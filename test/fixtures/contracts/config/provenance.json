@@ -1,0 +1,26 @@
+{
+  "identity_policy": "opc.source/1",
+  "schema_version": "opc.provenance/1",
+  "sources": [
+    {
+      "byte_length": 38,
+      "canonical_uri": null,
+      "license": null,
+      "media_type": "text/markdown",
+      "name": "README.md",
+      "revision": "rev-7",
+      "source_id": "b4f8e631a4aada9ea771b49f3d0be66e8646b4deaa462e438a31b657ab09b153",
+      "source_sha256": "4c275d86b36e1170dce27570f89d2b1403bf704ab287d96a498d9b5a0f87388f"
+    },
+    {
+      "byte_length": 89,
+      "canonical_uri": null,
+      "license": null,
+      "media_type": "text/markdown",
+      "name": "guide.md",
+      "revision": "rev-7",
+      "source_id": "7fa12fe74806da2aef3b50335cb1fd669a47d806a7d8dfc12986563e1b71e7b2",
+      "source_sha256": "bfe029a9afdc4d85f50e30cc1421b9303b18a933ff7c3c02b725540c58dc6c16"
+    }
+  ]
+}

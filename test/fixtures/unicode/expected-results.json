@@ -1,0 +1,122 @@
+{
+  "fixture_version": "opc.unicode-fixtures/1",
+  "normalization": {
+    "form": "NFC",
+    "algorithm": "utf8proc_map with UTF8PROC_COMPOSE | UTF8PROC_STABLE and explicit input length",
+    "unicode_version": "18.0.0",
+    "conformance_corpus": {
+      "path": "NormalizationTest-18.0.0.txt",
+      "repository": "unicode-org/unicodetools",
+      "commit": "578f6c0516f5f268292ebda50b51848407a06478",
+      "tree": "12de0ed50192c83add27ae0f8151469e11ab3d88",
+      "blob": "730c1a013ac78f6a63118e670c72556d4f112eab",
+      "size_bytes": 2863708,
+      "sha256": "25a50d816764b04abfb4a646d3eb2b2a803284c3873d9a06757b94fe4513dde3",
+      "retrieved": "2026-10-27",
+      "normative_reference": "https://www.unicode.org/reports/tr15/"
+    },
+    "expected_corpus_rows": 20171,
+    "cases": [
+      {
+        "name": "canonical composition",
+        "input": "0065 0301",
+        "output": "00E9"
+      },
+      {
+        "name": "canonical mark order and composition",
+        "input": "0041 0315 0300",
+        "output": "00C0 0315"
+      },
+      {
+        "name": "Hangul composition",
+        "input": "1100 1161 11A8",
+        "output": "AC01"
+      },
+      {
+        "name": "blocked composition",
+        "input": "0041 0301 0300",
+        "output": "00C1 0300"
+      },
+      {
+        "name": "composition exclusion",
+        "input": "0344",
+        "output": "0308 0301"
+      },
+      {
+        "name": "already normalized idempotence",
+        "input": "00E9",
+        "output": "00E9"
+      },
+      {
+        "name": "compatibility ligature unchanged",
+        "input": "FB01",
+        "output": "FB01"
+      },
+      {
+        "name": "supplementary scalar unchanged",
+        "input": "1F642",
+        "output": "1F642"
+      },
+      {
+        "name": "empty input",
+        "input": "",
+        "output": ""
+      },
+      {
+        "name": "embedded NUL uses explicit length",
+        "input": "0065 0000 0301",
+        "output": "0065 0000 0301"
+      },
+      {
+        "name": "invalid UTF-8 rejected",
+        "input_bytes_hex": "C0 AF",
+        "result": "error"
+      }
+    ],
+    "line_endings": {
+      "input_bytes_hex": "61 0D 0A 62 0D 63",
+      "normalize_crlf_and_cr_to_lf_before_nfc": true,
+      "output_codepoints": "0061 000A 0062 000A 0063"
+    }
+  },
+  "unicode_properties": {
+    "library_version": "2.12.0",
+    "unicode_version": "18.0.0",
+    "expected_checks": [
+      "simple lowercase",
+      "general categories Lu Ll Lo Mn Nd Po"
+    ],
+    "SpecialCasing-18.0.0": {
+      "repository": "https://github.com/unicode-org/unicodetools",
+      "commit": "578f6c0516f5f268292ebda50b51848407a06478",
+      "tree": "12de0ed50192c83add27ae0f8151469e11ab3d88",
+      "blob": "50a40766199dd2fe2eb4de1e067e27219b348433",
+      "size_bytes": 17422,
+      "sha256": "8538dea57c184f1ef3783885ea79677b10f6efa06423717157e63712f14d1ad2",
+      "upstream_path": "unicodetools/data/ucd/18.0.0/SpecialCasing-18.0.0.txt",
+      "retrieved": "2026-10-27"
+    },
+    "DerivedCoreProperties-18.0.0": {
+      "repository": "https://github.com/unicode-org/unicodetools",
+      "commit": "578f6c0516f5f268292ebda50b51848407a06478",
+      "tree": "12de0ed50192c83add27ae0f8151469e11ab3d88",
+      "blob": "a41de001b7e2359fc4073faf52a69eea616ad5da",
+      "size_bytes": 1159889,
+      "sha256": "09c928886a178fcafd93c29e4bd59073a058e5a100b716d425cb563ab50f68c9",
+      "upstream_path": "unicodetools/data/ucd/18.0.0/DerivedCoreProperties-18.0.0.txt",
+      "retrieved": "2026-10-27"
+    },
+    "default_lowercase": {
+      "unconditional_special_casing_entries": 104,
+      "conditional_rule": "Final_Sigma uses Unicode 18 Cased and Case_Ignorable properties",
+      "casefolding": "not used"
+    },
+    "cjk_split_ranges": "BERT BasicTokenizer CJK ideograph, compatibility, Kana, and Hangul ranges"
+  },
+  "notes": [
+    "The C probes passed the official Unicode 18.0.0 NFC corpus and explicit-length cases.",
+    "The fixtures define expected behavior; they do not test the Pascal adapter.",
+    "NFC does not enable compatibility decomposition, case folding, or accent removal.",
+    "Full default lowercase uses Unicode 18 SpecialCasing and Cased/Case_Ignorable properties; case folding remains separate."
+  ]
+}

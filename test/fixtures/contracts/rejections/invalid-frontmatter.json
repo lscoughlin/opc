@@ -1,0 +1,25 @@
+{
+  "arguments": {
+    "index": "manual",
+    "name": "invalid.md"
+  },
+  "body_in_result": false,
+  "expected_error": "front_matter_invalid",
+  "expected_status": "invalid",
+  "tool": "front_matter",
+  "source_text": "---\ntitle: [unterminated\n---\nBODY SENTINEL",
+  "expected_error_object": {
+    "code": "front_matter_invalid",
+    "message": "The front matter is invalid.",
+    "details": {
+      "status": "invalid",
+      "diagnostic": "The YAML flow sequence is incomplete."
+    }
+  },
+  "returned_fields": [
+    "code",
+    "message",
+    "details.status",
+    "details.diagnostic"
+  ]
+}

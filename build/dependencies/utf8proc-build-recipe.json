@@ -1,0 +1,44 @@
+{
+  "source": "upstream-manifest.json",
+  "compiler": "Apple clang via cc",
+  "compile_flags": [
+    "-std=c99",
+    "-O2",
+    "-fPIC",
+    "-Ithird_party/utf8proc"
+  ],
+  "library_sources": [
+    "third_party/utf8proc/utf8proc.c"
+  ],
+  "note": "utf8proc.c includes utf8proc_data.c from the same release source tree",
+  "object": {
+    "path": "out/utf8proc-build/obj/utf8proc.o",
+    "size_bytes": 355672,
+    "sha256": "d2bb6cd8258f71de820c501670b230debae5fb08f637addf76fbfc5ceb176b24"
+  },
+  "library": {
+    "path": "out/utf8proc-build/libutf8proc.a",
+    "size_bytes": 356768,
+    "sha256": "c117fce9282b5672163bac18182c5a378a598723692c4a3e165a9164a94fe9db"
+  },
+  "probes": [
+    {
+      "path": "out/utf8proc-build/unicode_nfc_probe",
+      "size_bytes": 383344,
+      "sha256": "d66d7f02b4531332bf8c675e10f757490a2a98ff4043a53923c0cd47014d6b62"
+    },
+    {
+      "path": "out/utf8proc-build/unicode_properties_probe",
+      "size_bytes": 382600,
+      "sha256": "bbff07bb5cf4d1b33ef62543753dc344f9198143dd992f194a98bdf6e6575da9"
+    }
+  ],
+  "commands": [
+    "cc -std=c99 -O2 -fPIC -Ithird_party/utf8proc -c third_party/utf8proc/utf8proc.c -o out/utf8proc-build/obj/utf8proc.o",
+    "ar rcs out/utf8proc-build/libutf8proc.a out/utf8proc-build/obj/utf8proc.o",
+    "cc -std=c99 -O2 -Ithird_party/utf8proc native/probes/unicode_nfc.c out/utf8proc-build/libutf8proc.a -o out/utf8proc-build/unicode_nfc_probe",
+    "cc -std=c99 -O2 -Ithird_party/utf8proc native/probes/unicode_properties.c out/utf8proc-build/libutf8proc.a -o out/utf8proc-build/unicode_properties_probe"
+  ],
+  "result": "unicode_properties_probe passed; unicode_nfc_probe passed 20,171 Unicode 18.0.0 rows and explicit-length cases",
+  "verified": "2026-10-27"
+}

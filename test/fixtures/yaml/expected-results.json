@@ -1,0 +1,89 @@
+{
+  "fixture_version": "opc.yaml-fixtures/1",
+  "policy": "YAML 1.2 Core JSON-compatible values",
+  "valid_inputs": [
+    "valid/alias-under-limit.yaml",
+    "valid/depth-64.yaml",
+    "valid/empty-mapping.yaml",
+    "valid/nested.yaml",
+    "valid/scalars.yaml"
+  ],
+  "invalid_inputs": [
+    "invalid/alias-cycle.yaml",
+    "invalid/alias-over-limit.yaml",
+    "invalid/depth-over-limit.yaml",
+    "invalid/duplicate-key.yaml",
+    "invalid/expanded-values-over-limit.yaml",
+    "invalid/extra-documents.yaml",
+    "invalid/nan.yaml",
+    "invalid/negative-infinity.yaml",
+    "invalid/non-string-key.yaml",
+    "invalid/positive-infinity.yaml",
+    "invalid/root-sequence.yaml",
+    "invalid/tag-type-mismatch.yaml",
+    "invalid/timestamp-tag.yaml",
+    "invalid/unknown-tag.yaml"
+  ],
+  "expected": {
+    "valid": "one top-level mapping with JSON-compatible values",
+    "invalid": "yaml_invalid",
+    "empty-mapping.yaml": {
+      "root_type": "mapping",
+      "value": {}
+    },
+    "timestamp-like-scalar": {
+      "value_type": "string"
+    },
+    "invalid-frontmatter": {
+      "source_text": "preserved",
+      "status": "invalid",
+      "diagnostic": "yaml_invalid"
+    },
+    "invalid-build-config": {
+      "build": "rejected"
+    }
+  },
+  "notes": [
+    "These files specify parser expectations; focused converter tests do not report runtime integration coverage.",
+    "The boundary inputs expose the nesting, alias, and expanded-value limit rules.",
+    "The invalid front matter case preserves its source document text."
+  ],
+  "depth_counting": {
+    "root_mapping": 1,
+    "nested_mapping_or_sequence": 1,
+    "scalar_value": 0,
+    "examples": {
+      "valid/depth-64.yaml": 64,
+      "invalid/depth-over-limit.yaml": 65
+    }
+  },
+  "expanded_value_counting": {
+    "include": [
+      "root mapping",
+      "nested mappings",
+      "nested sequences",
+      "scalar values"
+    ],
+    "exclude": [
+      "mapping keys"
+    ],
+    "alias_use": "expand target values at each use",
+    "alias_limit": 64,
+    "alias_occurrences_count_toward_limit": true,
+    "examples": {
+      "invalid/alias-over-limit.yaml": 65,
+      "invalid/expanded-values-over-limit.yaml": 100002
+    },
+    "alias_use_count_examples": {
+      "valid/alias-under-limit.yaml": 2,
+      "invalid/alias-over-limit.yaml": 65
+    }
+  },
+  "expanded_scalar_utf8_bytes": {
+    "maximum": 8388608,
+    "include": "scalar values in the expanded JSON value tree",
+    "exclude": "mapping keys",
+    "alias_use": "count the target scalar bytes at each expansion",
+    "over_limit_test": "generated from one 3 MiB anchored scalar and repeated aliases"
+  }
+}

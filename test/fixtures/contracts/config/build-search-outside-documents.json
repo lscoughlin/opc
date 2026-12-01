@@ -1,0 +1,102 @@
+{
+  "config": {
+    "corpora": [
+      {
+        "description": "Fixture corpus",
+        "documents": {
+          "exclude": [
+            ".git/**",
+            "target/**",
+            "build/**",
+            "out/**"
+          ],
+          "include": [
+            "**/*.md",
+            "**/*.txt"
+          ],
+          "linked_documents": "explicit",
+          "optional_sources": [],
+          "symlink_policy": "reject"
+        },
+        "embedding_profile_id": "minilm-fixture",
+        "name": "manual",
+        "output_directory": "out/manual",
+        "related_docs_base": "repository_root",
+        "revision": "rev-7",
+        "search": {
+          "exclude": [],
+          "include": [
+            "**/*.md"
+          ]
+        },
+        "source_roots": [
+          {
+            "logical_prefix": "",
+            "path": "corpus"
+          }
+        ],
+        "aliases": {},
+        "vector_index": {
+          "profile": "exact"
+        }
+      }
+    ],
+    "embedding_profiles": [
+      {
+        "batch_size": 32,
+        "dimensions": 384,
+        "document_recipe": "{heading}\n{body}",
+        "heading_body_separator": "\n",
+        "id": "minilm-fixture",
+        "maximum_sequence_length": 256,
+        "model_file": "models/fixture/model.onnx",
+        "model_id": "fixture-minilm",
+        "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "normalization": "l2",
+        "passage_overlap_tokens": 32,
+        "passage_window_tokens": 192,
+        "pooling": "attention_masked_mean",
+        "query_recipe": "{query}",
+        "special_tokens": {
+          "cls": "[CLS]",
+          "pad": "[PAD]",
+          "sep": "[SEP]",
+          "unk": "[UNK]"
+        },
+        "token_limit": 256,
+        "tokenizer_family": "wordpiece",
+        "tokenizer_file": "models/fixture/tokenizer.json",
+        "tokenizer_id": "fixture-wordpiece",
+        "tokenizer_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "truncation": "truncate_end",
+        "unicode_normalization": "NFC",
+        "unicode_version": "18.0.0",
+        "inference_batch_policy": "single_sample"
+      }
+    ],
+    "limits": {
+      "max_document_bytes": 4194304,
+      "max_input_json_bytes": 1048576,
+      "max_query_bytes": 8192,
+      "max_response_json_bytes": 8388608
+    },
+    "require_root_document": false,
+    "schema_version": "opc.build/1",
+    "search_defaults": {
+      "candidate_factor": 4,
+      "default_top_n": 5,
+      "maximum_candidates": 200,
+      "maximum_top_n": 50,
+      "minimum_candidates": 40,
+      "rrf_constant": 60
+    },
+    "unresolved_references": "warn"
+  },
+  "expected_error": "search_set_not_subset_of_documents",
+  "resolved_documents": [
+    "README.md"
+  ],
+  "resolved_search_documents": [
+    "other.md"
+  ]
+}

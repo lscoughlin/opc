@@ -1,0 +1,57 @@
+plan/
+.ai/
+.claude/
+.codex/
+
+# Build artifacts
+bin/
+*.o
+*.ppu
+*.a
+spike/*.o
+out/
+*.compiled
+*.bak
+*.app/
+apps/opc-pack
+apps/opc-mcp
+test/opc-tests
+
+# Vendored third-party checkouts (kept locally, never committed)
+third_party/
+assets/
+
+# Editor / OS noise
+.DS_Store
+*.lps
+*.bak
+*~
+
+# Task runner cache (go-task checksum cache)
+.task
+
+# python bytecode from the measurement tools
+__pycache__/
+*.pyc
+
+# the self-signed certificate that the validation script creates
+test/certs/
+
+# Obsidian vault settings
+.obsidian/
+
+# CodeGraph index (rebuild with: codegraph index)
+.codegraph/
+
+# Free Pascal / Lazarus outputs
+*.or
+*.rsj
+*.rst
+*.dylib
+*.so
+*.dll
+*.exe
+backup/
+
+# Local environment files
+.env

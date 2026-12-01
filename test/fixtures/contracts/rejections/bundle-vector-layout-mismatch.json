@@ -1,0 +1,92 @@
+{
+  "builder_version": "1.0.0",
+  "bundle_digest": "c89d98a83349a2ea2180204a83db1e2d800d75f41fa77bb7e248d059c35b5b6f",
+  "citation_policy": "repository_relative",
+  "corpus_revision": "rev-7",
+  "counts": {
+    "chunks": 1,
+    "packaged_documents": 2,
+    "searchable_documents": 1,
+    "vectors": 1
+  },
+  "description": "Fixture bundle",
+  "embedding": {
+    "dimensions": 1,
+    "document_recipe": "{heading}\n{body}",
+    "heading_body_separator": "\n",
+    "maximum_sequence_length": 128,
+    "model_id": "fixture-minilm",
+    "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "normalization": "l2",
+    "passage_overlap_tokens": 16,
+    "passage_window_tokens": 96,
+    "pooling": "attention_masked_mean",
+    "profile_id": "minilm-fixture",
+    "query_recipe": "{query}",
+    "special_tokens": {
+      "cls": "[CLS]",
+      "sep": "[SEP]"
+    },
+    "token_limit": 128,
+    "tokenizer_family": "wordpiece",
+    "tokenizer_id": "fixture-wordpiece",
+    "tokenizer_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "truncation": "truncate_end",
+    "unicode_normalization": "NFC",
+    "do_basic_tokenize": true,
+    "clean_text": true,
+    "do_lower_case": true,
+    "strip_accents": true,
+    "split_on_punctuation": true,
+    "tokenize_chinese_chars": true,
+    "unicode_version": "18.0.0",
+    "inference_batch_policy": "single_sample"
+  },
+  "files": [
+    {
+      "path": "documents.sqlite",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "size_bytes": 4096
+    },
+    {
+      "path": "vectors.f32",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "size_bytes": 4
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "a546cd9c3f99f8fbe0e42ce5ae34cf63d424f6381ea305ca113af6b4e8b35d27",
+      "size_bytes": 812
+    }
+  ],
+  "index": "manual",
+  "minimum_reader_version": "1.0.0",
+  "provenance": {
+    "path": "provenance.json",
+    "schema_version": "opc.provenance/1",
+    "source_count": 2,
+    "source_identity_policy": "opc.source/1"
+  },
+  "root_document": "README.md",
+  "root_selection_policy": "opc.root/1",
+  "schema_version": "opc.bundle/1",
+  "search_profile": "exact",
+  "text": {
+    "candidate_factor": 4,
+    "chunking_policy": "md-1",
+    "fts_schema_version": 1,
+    "maximum_candidate_count": 200,
+    "minimum_candidate_count": 40,
+    "rrf_constant": 60,
+    "tokenizer": "unicode61"
+  },
+  "vector_layout": {
+    "dimensions": 1,
+    "dtype": "float32-le",
+    "format_version": 1,
+    "normalized": true,
+    "path": "vectors.f32",
+    "row_map": "sqlite:passages.vector_row",
+    "rows": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "arguments": {
+    "index": "manual",
+    "name": "../../secrets.txt"
+  },
+  "expected_error": "invalid_arguments",
+  "tool": "fetch_document"
+}

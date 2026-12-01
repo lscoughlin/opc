@@ -1,0 +1,10 @@
+{
+  "aliases": {
+    "quickstart.md": "guide.md",
+    "guide.md": "manual.md"
+  },
+  "publishable_names": [
+    "manual.md"
+  ],
+  "expected_error": "alias_chain"
+}

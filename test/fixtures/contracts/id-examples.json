@@ -1,0 +1,97 @@
+{
+  "sources": [
+    {
+      "name": "a.md",
+      "source_hex": "73616d706c650a",
+      "raw_sha256": "aaf9ff488e0767da5ea1d56118e6f65a16c5633b0cefc1fa089bd3ab1810613d",
+      "source_id": "f5c2d631989b58cec1205127001f3bd861547b4c735050c958caf009d2d7d66b"
+    },
+    {
+      "name": "b.md",
+      "source_hex": "73616d706c650a",
+      "raw_sha256": "aaf9ff488e0767da5ea1d56118e6f65a16c5633b0cefc1fa089bd3ab1810613d",
+      "source_id": "099a0a606f670e1be1d6a5475d2464c45fa1826d3b5ecce1b342d10372fe9d25"
+    }
+  ],
+  "chunk": {
+    "source_id": "f5c2d631989b58cec1205127001f3bd861547b4c735050c958caf009d2d7d66b",
+    "chunk_policy": "md-1",
+    "position": {
+      "heading_path": [],
+      "line_start": 1,
+      "ordinal": 0
+    },
+    "text": "sample\n",
+    "chunk_id": "2bee534295620ef4be5c26885a66298592978f1f6480715a9f0fa4a3628a0115"
+  },
+  "passages": [
+    {
+      "chunk_id": "2bee534295620ef4be5c26885a66298592978f1f6480715a9f0fa4a3628a0115",
+      "ordinal": 0,
+      "text": "sample",
+      "passage_id": 759158652089346138
+    },
+    {
+      "chunk_id": "2bee534295620ef4be5c26885a66298592978f1f6480715a9f0fa4a3628a0115",
+      "ordinal": 1,
+      "text": "next",
+      "passage_id": 616925963636763797
+    }
+  ],
+  "documents": [
+    {
+      "name": "guide.md",
+      "text": "---\ntitle: Install\nrelated_docs:\n  - details.md\n---\n# Install\nSee [details](details.md).\n",
+      "position": {
+        "heading_path": [
+          "Install"
+        ],
+        "line_start": 6,
+        "ordinal": 0
+      },
+      "chunk_text": "# Install\nSee [details](details.md).\n",
+      "source_id": "7fa12fe74806da2aef3b50335cb1fd669a47d806a7d8dfc12986563e1b71e7b2",
+      "chunk_id": "1e775de58b41d4940d01cdcbce6d146d889cc5b693cf14557b87e3f9985d7077"
+    },
+    {
+      "name": "details.md",
+      "text": "---\ntitle: Details\n---\nFull linked document.\n",
+      "position": {
+        "heading_path": [],
+        "line_start": 4,
+        "ordinal": 0
+      },
+      "chunk_text": "Full linked document.\n",
+      "source_id": "ca11de7608979e3bcf3169997ffd8204894deaad58089f16ad21a5c207feca30",
+      "chunk_id": "dde6fbcab72e25638e5e2553b4a8f5f92de412a352b3f325375130de8930008e"
+    },
+    {
+      "name": "README.md",
+      "text": "# Manual\n\nSee /guides/ for the guide.\n",
+      "position": {
+        "heading_path": [
+          "Manual"
+        ],
+        "line_start": 1,
+        "ordinal": 0
+      },
+      "chunk_text": "# Manual\n\nSee /guides/ for the guide.\n",
+      "source_id": "b4f8e631a4aada9ea771b49f3d0be66e8646b4deaa462e438a31b657ab09b153",
+      "chunk_id": "60ed1b1c227f083e2d490c0c70a22ff616fb5c809dc20032417ce3300ada4ed9"
+    },
+    {
+      "name": "guides/README.md",
+      "text": "# Guides\n\nDefault selected for guides/.\n",
+      "position": {
+        "heading_path": [
+          "Guides"
+        ],
+        "line_start": 1,
+        "ordinal": 0
+      },
+      "chunk_text": "# Guides\n\nDefault selected for guides/.\n",
+      "source_id": "00dba67bf120889da17c7e72a9345678ced91eb91be446f66821c46a603ee581",
+      "chunk_id": "525a83f3b12f355c052d51f5607f5dc4f1b6a19d000af6f8701392526f85d024"
+    }
+  ]
+}

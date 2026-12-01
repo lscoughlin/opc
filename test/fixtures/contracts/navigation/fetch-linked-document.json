@@ -1,0 +1,13 @@
+{
+  "index": "manual",
+  "bundle_digest": "95be62c301db562d5479e07eabbd741be73b35591a5300374ad761f2329ef3ca",
+  "name": "details.md",
+  "text": "---\ntitle: Details\n---\nFull linked document.\n",
+  "front_matter_status": "present",
+  "front_matter": {
+    "title": "Details"
+  },
+  "references": [],
+  "source_id": "ca11de7608979e3bcf3169997ffd8204894deaad58089f16ad21a5c207feca30",
+  "canonical_uri": null
+}

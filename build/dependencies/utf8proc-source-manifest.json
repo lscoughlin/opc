@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/JuliaStrings/utf8proc",
+  "release": "v2.12.0",
+  "commit": "79cdd5ab40c79afa559f689ffc13b76812dee1ac",
+  "tree": "c690084ec566926a10000e00ee49d90fe48cc441",
+  "utf8proc_version": "2.12.0",
+  "unicode_version": "18.0.0",
+  "license": "MIT (Expat), with original Public Software Group terms and Unicode data-file notice in LICENSE.md",
+  "files": [
+    {
+      "path": "third_party/utf8proc/utf8proc.c",
+      "size_bytes": 33831,
+      "sha256": "f38438eb986ba7eedad0f2e820a70fae1aaf05197364ba0381a5e84775099ef8",
+      "git_blob_sha1": "0e277e0c27ed0d9cc3d1b254b24d6a4bfc8c9019"
+    },
+    {
+      "path": "third_party/utf8proc/utf8proc.h",
+      "size_bytes": 34834,
+      "sha256": "08da85e820efaa3613500946c26b2dc427a07f76001ed7c16bc90f298b814c35",
+      "git_blob_sha1": "d842f6bcdf3a2e4a70de82fda94371851cfd5567"
+    },
+    {
+      "path": "third_party/utf8proc/utf8proc_data.c",
+      "size_bytes": 2409012,
+      "sha256": "b4911d4162d216afa612317a9b981851e15d672f4d93b25f3a1eb986f8c0aedb",
+      "git_blob_sha1": "5d6bcc2fd81c335f4dabcca5f3242f29d440cdd8"
+    },
+    {
+      "path": "third_party/utf8proc/LICENSE.md",
+      "size_bytes": 5125,
+      "sha256": "3b510150d34f248a221bb88e1d811238d6c6c18b51231822c42974c39bb07256",
+      "git_blob_sha1": "f18b1f3abdcb55e82ecdd84f476e7f366b00183b"
+    },
+    {
+      "path": "third_party/utf8proc/NEWS.md",
+      "size_bytes": 17798,
+      "sha256": "a1073f0d9840840887ccbca3da6bddf0b7180ae775c224b04ad0319b84c3f3f5",
+      "git_blob_sha1": "099dbe0538c6ecc532a2ac2447ebc6f639bcc8dd"
+    }
+  ],
+  "normalization_test": {
+    "path": "test/fixtures/unicode/NormalizationTest-18.0.0.txt",
+    "size_bytes": 2863708,
+    "sha256": "25a50d816764b04abfb4a646d3eb2b2a803284c3873d9a06757b94fe4513dde3",
+    "repository": "https://github.com/unicode-org/unicodetools",
+    "commit": "578f6c0516f5f268292ebda50b51848407a06478",
+    "tree": "12de0ed50192c83add27ae0f8151469e11ab3d88",
+    "git_blob_sha1": "730c1a013ac78f6a63118e670c72556d4f112eab",
+    "upstream_path": "unicodetools/data/ucd/18.0.0/NormalizationTest.txt",
+    "official_url": "https://www.unicode.org/Public/18.0.0/ucd/NormalizationTest.txt",
+    "retrieved": "2026-10-27"
+  },
+  "retrieved": "2026-10-27"
+}

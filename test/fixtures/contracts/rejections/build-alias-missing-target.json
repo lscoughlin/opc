@@ -1,0 +1,9 @@
+{
+  "aliases": {
+    "quickstart.md": "missing.md"
+  },
+  "publishable_names": [
+    "guide.md"
+  ],
+  "expected_error": "alias_target_missing"
+}

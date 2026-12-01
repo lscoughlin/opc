@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "artifacts": {
+    "aarch64-darwin": {
+      "path": "libonnxruntime.1.24.4.dylib",
+      "size_bytes": 27708456,
+      "sha256": "a88607d0b0faa0aa79a3ab37d428abe4f2959b3ed8c0f454707346c05ed4b9c0"
+    }
+  },
+  "host_runtime_libraries": {
+    "aarch64-darwin": [
+      {
+        "name": "SQLite",
+        "source_path": "/opt/homebrew/Cellar/sqlite/3.54.1/lib/libsqlite3.3.54.1.dylib",
+        "path": "libsqlite3.dylib",
+        "size_bytes": 1277184,
+        "sha256": "71fe46b392955c6149b0b35d8d5008989dc41457c8c7d0091201d11d9a2a0d6b"
+      },
+      {
+        "name": "OpenSSL",
+        "source_path": "/opt/homebrew/opt/openssl@3/lib/libssl.3.dylib",
+        "path": "libssl.3.dylib",
+        "size_bytes": 888352,
+        "sha256": "a9727e1a8d39f34d0ab892d389518555f665bbb3d218dc371832c046194feccf"
+      },
+      {
+        "name": "OpenSSL Crypto",
+        "source_path": "/opt/homebrew/opt/openssl@3/lib/libcrypto.3.dylib",
+        "path": "libcrypto.3.dylib",
+        "size_bytes": 4720224,
+        "sha256": "e33ec992b3bb291f26b919a89880f307eef3d15339253fab6ec60464a85f16db"
+      }
+    ]
+  },
+  "missing": {
+    "aarch64-linux": "No verified ONNX Runtime binary or SHA-256 pin is staged.",
+    "x86_64-linux": "No verified ONNX Runtime binary or SHA-256 pin is staged.",
+    "x86_64-darwin": "No verified ONNX Runtime binary or SHA-256 pin is staged."
+  }
+}

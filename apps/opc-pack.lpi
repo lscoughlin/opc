@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12" />
+    <PathDelim Value="/" />
+    <General>
+      <SessionStorage Value="InProjectDir" />
+      <MainUnit Value="0" />
+      <UseAppBundle Value="False" />
+    </General>
+    <BuildModes Count="2">
+      <Item1 Name="Release" Default="True" />
+      <Item2 Name="Debug">
+        <CompilerOptions>
+          <Version Value="11" />
+          <Target>
+            <Filename Value="../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/opc-pack" />
+          </Target>
+          <SearchPaths>
+            <UnitOutputDirectory Value="../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
+            <OtherUnitFiles Value="../third_party/nodepusher/src;../src/core;../src/store;../src/text;../src/vector;../src/embed;../src/ingest;../third_party/http2server/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/pack" />
+            <Libraries Value="../out/utf8proc-build/prefix/lib;../out/native-probes;../out/native-bridges;../out/cmark-build/prefix/lib" />
+          </SearchPaths>
+          <Parsing>
+            <SyntaxOptions>
+              <SyntaxMode Value="Delphi" />
+              <UseAnsiStrings Value="True" />
+            </SyntaxOptions>
+          </Parsing>
+          <CodeGeneration>
+            <Checks>
+              <IOChecks Value="True" />
+              <RangeChecks Value="True" />
+              <OverflowChecks Value="True" />
+            </Checks>
+            <Optimizations>
+              <OptimizationLevel Value="0" />
+            </Optimizations>
+          </CodeGeneration>
+          <Other>
+            <CustomOptions Value="@../build/common.cfg @../build/debug.cfg" />
+          </Other>
+          <Linking>
+            <Debugging>
+              <DebugInfoType Value="dsDwarf3" />
+            </Debugging>
+            <Options>
+              <Win32>
+                <GraphicApplication Value="False" />
+              </Win32>
+            </Options>
+          </Linking>
+        </CompilerOptions>
+      </Item2>
+    </BuildModes>
+    <Units Count="1">
+      <Unit0>
+        <Filename Value="opc-pack.lpr" />
+        <IsPartOfProject Value="True" />
+      </Unit0>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11" />
+    <Target>
+      <Filename Value="../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/opc-pack" />
+    </Target>
+    <SearchPaths>
+      <UnitOutputDirectory Value="../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
+      <OtherUnitFiles Value="../third_party/nodepusher/src;../src/core;../src/store;../src/text;../src/vector;../src/embed;../src/ingest;../third_party/http2server/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/pack" />
+      <Libraries Value="../out/utf8proc-build/prefix/lib;../out/native-probes;../out/native-bridges;../out/cmark-build/prefix/lib" />
+    </SearchPaths>
+    <Parsing>
+      <SyntaxOptions>
+        <SyntaxMode Value="Delphi" />
+        <UseAnsiStrings Value="True" />
+      </SyntaxOptions>
+    </Parsing>
+    <CodeGeneration>
+      <Checks>
+        <IOChecks Value="True" />
+        <RangeChecks Value="True" />
+        <OverflowChecks Value="True" />
+      </Checks>
+      <Optimizations>
+        <OptimizationLevel Value="2" />
+      </Optimizations>
+    </CodeGeneration>
+    <Other>
+      <CustomOptions Value="@../build/common.cfg @../build/release.cfg" />
+    </Other>
+    <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsNone" />
+      </Debugging>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="False" />
+        </Win32>
+      </Options>
+    </Linking>
+  </CompilerOptions>
+</CONFIG>

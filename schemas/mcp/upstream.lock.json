@@ -1,0 +1,28 @@
+{
+  "repository":"https://github.com/modelcontextprotocol/modelcontextprotocol",
+  "checked":"2026-10-27",
+  "revisions":[
+    {
+      "protocol_version":"2025-11-25",
+      "release_tag":"2025-11-25",
+      "release_commit":"38c84e9f93ad191d9eb26d92b945d17bd0efcaf3",
+      "signed_release":true,
+      "schema_size_bytes":174246,
+      "schema_sha256":"1ffe4c5577974012f5fa02af14ea88df4b7146679df1abaaad497c8d9230ca8a",
+      "git_blob_sha1":"17cdb3dbcc577ce6cca0781e4ecc0dca84cc2c67",
+      "schema_path":"schema/2025-11-25/schema.json",
+      "immutable_url":"https://github.com/modelcontextprotocol/modelcontextprotocol/blob/38c84e9f93ad191d9eb26d92b945d17bd0efcaf3/schema/2025-11-25/schema.json"
+    },
+    {
+      "protocol_version":"2026-07-28",
+      "release_tag":"2026-07-28",
+      "release_commit":"5f5440bb26a62e2cf3440b92da5a667efa03b267",
+      "signed_release":true,
+      "schema_size_bytes":181474,
+      "schema_sha256":"ef70b61f99b6d2e5e3b46863822eab08dff6a45bedc7a08914e0e5b133f40203",
+      "git_blob_sha1":"213c58f6d9a1c2ce6ad055afe90bbdb095a29ee8",
+      "schema_path":"schema/2026-07-28/schema.json",
+      "immutable_url":"https://github.com/modelcontextprotocol/modelcontextprotocol/blob/5f5440bb26a62e2cf3440b92da5a667efa03b267/schema/2026-07-28/schema.json"
+    }
+  ]
+}

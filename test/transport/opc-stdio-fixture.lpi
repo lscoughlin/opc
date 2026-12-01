@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12" />
+    <PathDelim Value="/" />
+    <General>
+      <SessionStorage Value="InProjectDir" />
+      <MainUnit Value="0" />
+      <UseAppBundle Value="False" />
+    </General>
+    <BuildModes Count="2">
+      <Item1 Name="Release" Default="True" />
+      <Item2 Name="Debug">
+        <CompilerOptions>
+          <Version Value="11" />
+          <Target>
+            <Filename Value="../../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/opc-stdio-fixture" />
+          </Target>
+          <SearchPaths>
+            <UnitOutputDirectory Value="../../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
+            <OtherUnitFiles Value="../../src/core;../../src/mcp;../../src/transport;../../test/mcp" />
+            <Libraries Value="" />
+          </SearchPaths>
+          <Parsing>
+            <SyntaxOptions>
+              <SyntaxMode Value="Delphi" />
+              <UseAnsiStrings Value="True" />
+            </SyntaxOptions>
+          </Parsing>
+          <CodeGeneration>
+            <Checks>
+              <IOChecks Value="True" />
+              <RangeChecks Value="True" />
+              <OverflowChecks Value="True" />
+            </Checks>
+            <Optimizations>
+              <OptimizationLevel Value="0" />
+            </Optimizations>
+          </CodeGeneration>
+          <Other>
+            <CustomOptions Value="@../../build/common.cfg @../../build/debug.cfg" />
+          </Other>
+          <Linking>
+            <Debugging>
+              <DebugInfoType Value="dsDwarf3" />
+            </Debugging>
+            <Options>
+              <Win32>
+                <GraphicApplication Value="False" />
+              </Win32>
+            </Options>
+          </Linking>
+        </CompilerOptions>
+      </Item2>
+    </BuildModes>
+    <Units Count="1">
+      <Unit0>
+        <Filename Value="opc-stdio-fixture.lpr" />
+        <IsPartOfProject Value="True" />
+      </Unit0>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11" />
+    <Target>
+      <Filename Value="../../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/opc-stdio-fixture" />
+    </Target>
+    <SearchPaths>
+      <UnitOutputDirectory Value="../../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
+      <OtherUnitFiles Value="../../src/core;../../src/mcp;../../src/transport;../../test/mcp" />
+      <Libraries Value="" />
+    </SearchPaths>
+    <Parsing>
+      <SyntaxOptions>
+        <SyntaxMode Value="Delphi" />
+        <UseAnsiStrings Value="True" />
+      </SyntaxOptions>
+    </Parsing>
+    <CodeGeneration>
+      <Checks>
+        <IOChecks Value="True" />
+        <RangeChecks Value="True" />
+        <OverflowChecks Value="True" />
+      </Checks>
+      <Optimizations>
+        <OptimizationLevel Value="2" />
+      </Optimizations>
+    </CodeGeneration>
+    <Other>
+      <CustomOptions Value="@../../build/common.cfg @../../build/release.cfg" />
+    </Other>
+    <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsNone" />
+      </Debugging>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="False" />
+        </Win32>
+      </Options>
+    </Linking>
+  </CompilerOptions>
+</CONFIG>

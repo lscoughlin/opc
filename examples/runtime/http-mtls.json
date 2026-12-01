@@ -1,0 +1,50 @@
+{
+  "access_policy": {
+    "allowed_identities": ["spiffe://opc/agent/search"],
+    "mode": "mutual_tls"
+  },
+  "http": {
+    "allowed_origins": ["https://agent.example"],
+    "bind_address": "0.0.0.0",
+    "max_body_bytes": 1048576,
+    "max_handlers": 32,
+    "max_header_bytes": 16384,
+    "origin_policy": "allow_list",
+    "port": 8443,
+    "tls": {
+      "client_ca_file": "/etc/opc/tls/clients.pem",
+      "private_key_file": "/etc/opc/tls/server.key",
+      "server_certificate_file": "/etc/opc/tls/server.crt"
+    }
+  },
+  "indexes": [
+    {
+      "allowed": true,
+      "bundle_directory": "/srv/opc/bundles/manual-2026-10-28",
+      "description": "Manual corpus",
+      "expected_bundle_digest": "f66ab011706420db6b071908fbf7ef1d04ab009b2fd9c75356dc9e9fa32ae17e",
+      "name": "manual"
+    }
+  ],
+  "limits": {
+    "max_detached_sse": 8,
+    "max_in_flight": 32,
+    "max_inference_in_flight": 4,
+    "max_input_json_bytes": 1048576,
+    "max_query_bytes": 8192,
+    "max_response_json_bytes": 8388608,
+    "max_sse_queue_bytes": 8388640,
+    "request_timeout_ms": 30000,
+    "shutdown_drain_timeout_ms": 10000
+  },
+  "models": [
+    {
+      "directory": "/srv/opc/models/all-MiniLM-L6-v2",
+      "model_sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "tokenizer_sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  ],
+  "schema_version": "opc.runtime/1",
+  "semantic_readiness": "required",
+  "transport": "http"
+}

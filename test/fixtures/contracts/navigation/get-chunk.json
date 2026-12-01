@@ -1,0 +1,24 @@
+{
+  "index": "manual",
+  "bundle_digest": "3889229736895ffeae27b92f457c637851593eddfe32fb3a5fdf7aeba76a2b65",
+  "chunk_id": "1e775de58b41d4940d01cdcbce6d146d889cc5b693cf14557b87e3f9985d7077",
+  "source_id": "7fa12fe74806da2aef3b50335cb1fd669a47d806a7d8dfc12986563e1b71e7b2",
+  "name": "guide.md",
+  "text": "# Install\nSee [details](details.md).\n",
+  "heading_path": [
+    "Install"
+  ],
+  "line_start": 6,
+  "line_end": 7,
+  "canonical_uri": null,
+  "references": [
+    {
+      "kind": "markdown_link",
+      "name": "details.md",
+      "label": "details",
+      "anchor": null,
+      "available": true,
+      "external_uri": null
+    }
+  ]
+}

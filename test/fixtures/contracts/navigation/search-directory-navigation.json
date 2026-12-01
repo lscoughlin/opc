@@ -1,0 +1,26 @@
+{
+  "bundle_digest": "444474f3928d7a0dfff010a2c6a27763977186047921288d6c0b69bfdd8b28fa",
+  "effective_mode": "navigation",
+  "hits": [
+    {
+      "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "canonical_uri": null,
+      "chunk_id": null,
+      "front_matter": {},
+      "front_matter_status": "absent",
+      "heading_path": [],
+      "index": "manual",
+      "line_end": 3,
+      "line_start": 1,
+      "name": "guides/README.md",
+      "references": [],
+      "score": null,
+      "score_kind": "navigation",
+      "source_id": "00dba67bf120889da17c7e72a9345678ced91eb91be446f66821c46a603ee581",
+      "text": "# Guides",
+      "truncated": false
+    }
+  ],
+  "index": "manual",
+  "warnings": []
+}

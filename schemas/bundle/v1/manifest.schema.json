@@ -1,0 +1,769 @@
+{
+  "$defs": {
+    "ChunkID": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_uri": {
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heading_path": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "line_end": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "line_start": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "source_id": {
+          "$ref": "#/$defs/SourceID"
+        }
+      },
+      "required": [
+        "source_id",
+        "name",
+        "canonical_uri",
+        "line_start",
+        "line_end",
+        "heading_path"
+      ],
+      "type": "object"
+    },
+    "Digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Error": {
+      "allOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "invalid_arguments",
+                "document_not_found",
+                "root_document_not_found",
+                "bundle_version_unavailable",
+                "index_not_found",
+                "access_denied",
+                "front_matter_invalid",
+                "bundle_corrupt",
+                "semantic_unavailable",
+                "query_too_long",
+                "response_too_large",
+                "internal_error"
+              ]
+            },
+            "details": {
+              "type": "object"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "front_matter_invalid"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "properties": {
+                  "diagnostic": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "const": "invalid"
+                  }
+                },
+                "required": [
+                  "status",
+                  "diagnostic"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FrontMatter": {
+      "additionalProperties": true,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "ManifestValue": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ManifestValue"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/ManifestValue"
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "Name": {
+      "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "external_uri": {
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "markdown_link",
+            "related_doc",
+            "root_default"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "label",
+        "anchor",
+        "available"
+      ],
+      "type": "object"
+    },
+    "SourceID": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:opc:schema:bundle:v1:manifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "ann": {
+          "additionalProperties": false,
+          "properties": {
+            "construction": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "connectivity": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 128
+                },
+                "expansion_add": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65536
+                },
+                "expansion_search": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65536
+                }
+              },
+              "required": [
+                "connectivity",
+                "expansion_add",
+                "expansion_search"
+              ]
+            },
+            "engine": {
+              "const": "usearch"
+            },
+            "metric": {
+              "const": "cosine"
+            },
+            "path": {
+              "const": "vectors.usearch"
+            },
+            "scalar_type": {
+              "const": "float32"
+            },
+            "serialization_compatibility": {
+              "const": "usearch-c-api-2.21.0-f32-cosine-v1"
+            },
+            "version": {
+              "const": "2.21.0"
+            }
+          },
+          "required": [
+            "engine",
+            "version",
+            "metric",
+            "scalar_type",
+            "construction",
+            "serialization_compatibility",
+            "path"
+          ],
+          "type": "object"
+        },
+        "builder_version": {
+          "type": "string"
+        },
+        "bundle_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "citation_policy": {
+          "enum": [
+            "public_uri_when_known",
+            "repository_relative"
+          ]
+        },
+        "corpus_revision": {
+          "type": "string"
+        },
+        "counts": {
+          "additionalProperties": false,
+          "properties": {
+            "chunks": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "packaged_documents": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "searchable_documents": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "vectors": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "packaged_documents",
+            "searchable_documents",
+            "chunks",
+            "vectors"
+          ],
+          "type": "object"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "embedding": {
+          "additionalProperties": false,
+          "properties": {
+            "dimensions": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "document_recipe": {
+              "type": "string"
+            },
+            "heading_body_separator": {
+              "type": "string"
+            },
+            "maximum_sequence_length": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "model_id": {
+              "type": "string"
+            },
+            "model_sha256": {
+              "$ref": "#/$defs/Digest"
+            },
+            "normalization": {
+              "const": "l2"
+            },
+            "passage_overlap_tokens": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "passage_window_tokens": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "pooling": {
+              "const": "attention_masked_mean"
+            },
+            "profile_id": {
+              "type": "string"
+            },
+            "inference_batch_policy": {
+              "const": "single_sample"
+            },
+            "query_recipe": {
+              "type": "string"
+            },
+            "special_tokens": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "token_limit": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "tokenizer_family": {
+              "const": "wordpiece"
+            },
+            "do_basic_tokenize": {
+              "const": true,
+              "type": "boolean"
+            },
+            "clean_text": {
+              "const": true,
+              "type": "boolean"
+            },
+            "do_lower_case": {
+              "type": "boolean"
+            },
+            "strip_accents": {
+              "type": "boolean"
+            },
+            "split_on_punctuation": {
+              "type": "boolean"
+            },
+            "tokenize_chinese_chars": {
+              "type": "boolean"
+            },
+            "tokenizer_id": {
+              "type": "string"
+            },
+            "tokenizer_sha256": {
+              "$ref": "#/$defs/Digest"
+            },
+            "truncation": {
+              "enum": [
+                "reject",
+                "truncate_end"
+              ]
+            },
+            "unicode_normalization": {
+              "enum": [
+                "none",
+                "NFC",
+                "NFKC"
+              ]
+            },
+            "unicode_version": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            }
+          },
+          "required": [
+            "profile_id",
+            "inference_batch_policy",
+            "model_id",
+            "model_sha256",
+            "tokenizer_id",
+            "tokenizer_sha256",
+            "dimensions",
+            "token_limit",
+            "maximum_sequence_length",
+            "pooling",
+            "normalization",
+            "tokenizer_family",
+            "do_basic_tokenize",
+            "clean_text",
+            "do_lower_case",
+            "strip_accents",
+            "split_on_punctuation",
+            "tokenize_chinese_chars",
+            "unicode_normalization",
+            "special_tokens",
+            "truncation",
+            "heading_body_separator",
+            "passage_window_tokens",
+            "passage_overlap_tokens",
+            "document_recipe",
+            "query_recipe",
+            "unicode_version"
+          ],
+          "type": "object"
+        },
+        "files": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$",
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "#/$defs/Digest"
+              },
+              "size_bytes": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "size_bytes",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "index": {
+          "type": "string"
+        },
+        "minimum_reader_version": {
+          "type": "string"
+        },
+        "provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "provenance.json"
+            },
+            "schema_version": {
+              "const": "opc.provenance/1"
+            },
+            "source_count": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_identity_policy": {
+              "const": "opc.source/1"
+            }
+          },
+          "required": [
+            "schema_version",
+            "path",
+            "source_count",
+            "source_identity_policy"
+          ],
+          "type": "object"
+        },
+        "root_document": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "root_selection_policy": {
+          "const": "opc.root/1"
+        },
+        "schema_version": {
+          "const": "opc.bundle/1"
+        },
+        "search_profile": {
+          "enum": [
+            "exact",
+            "hnsw"
+          ]
+        },
+        "text": {
+          "additionalProperties": false,
+          "properties": {
+            "candidate_factor": {
+              "const": 4
+            },
+            "chunking_policy": {
+              "type": "string"
+            },
+            "fts_schema_version": {
+              "const": 1
+            },
+            "maximum_candidate_count": {
+              "maximum": 9007199254740991,
+              "minimum": 200,
+              "type": "integer"
+            },
+            "minimum_candidate_count": {
+              "const": 40
+            },
+            "rrf_constant": {
+              "const": 60
+            },
+            "tokenizer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fts_schema_version",
+            "tokenizer",
+            "chunking_policy",
+            "rrf_constant",
+            "candidate_factor",
+            "minimum_candidate_count",
+            "maximum_candidate_count"
+          ],
+          "type": "object"
+        },
+        "vector_layout": {
+          "additionalProperties": false,
+          "properties": {
+            "dimensions": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "dtype": {
+              "const": "float32-le"
+            },
+            "normalized": {
+              "const": true
+            },
+            "path": {
+              "type": "string"
+            },
+            "row_map": {
+              "const": "sqlite:passages.vector_row"
+            },
+            "rows": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "format_version": {
+              "const": 1
+            }
+          },
+          "required": [
+            "path",
+            "dtype",
+            "dimensions",
+            "rows",
+            "normalized",
+            "row_map",
+            "format_version"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "bundle_digest",
+        "index",
+        "description",
+        "corpus_revision",
+        "builder_version",
+        "minimum_reader_version",
+        "files",
+        "counts",
+        "vector_layout",
+        "embedding",
+        "text",
+        "search_profile",
+        "root_document",
+        "root_selection_policy",
+        "provenance",
+        "citation_policy"
+      ],
+      "type": "object"
+    },
+    {
+      "else": {
+        "not": {
+          "required": [
+            "ann"
+          ]
+        },
+        "properties": {
+          "files": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "path": {
+                    "const": "vectors.usearch"
+                  }
+                },
+                "required": [
+                  "path"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "search_profile": {
+            "const": "hnsw"
+          }
+        }
+      },
+      "properties": {
+        "files": {
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "path": {
+                    "const": "documents.sqlite"
+                  }
+                },
+                "required": [
+                  "path"
+                ]
+              },
+              "maxContains": 1,
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "path": {
+                    "const": "vectors.f32"
+                  }
+                },
+                "required": [
+                  "path"
+                ]
+              },
+              "maxContains": 1,
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "path": {
+                    "const": "provenance.json"
+                  }
+                },
+                "required": [
+                  "path"
+                ]
+              },
+              "maxContains": 1,
+              "minContains": 1
+            }
+          ]
+        }
+      },
+      "then": {
+        "properties": {
+          "files": {
+            "contains": {
+              "properties": {
+                "path": {
+                  "const": "vectors.usearch"
+                }
+              },
+              "required": [
+                "path"
+              ]
+            },
+            "maxContains": 1,
+            "minContains": 1
+          }
+        },
+        "required": [
+          "ann"
+        ]
+      }
+    }
+  ]
+}

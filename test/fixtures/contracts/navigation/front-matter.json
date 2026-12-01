@@ -1,0 +1,12 @@
+{
+  "index": "manual",
+  "bundle_digest": "a2ae02c768c0d1ba9d82c2e8fe6050ffcaac56017edd027a1337d7eaf83b0672",
+  "name": "guide.md",
+  "status": "present",
+  "front_matter": {
+    "related_docs": [
+      "details.md"
+    ],
+    "title": "Install"
+  }
+}

@@ -1,0 +1,3911 @@
+{
+  "protocol_version": "2026-07-28",
+  "frames": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "server/discover",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "fixture-client",
+              "version": "1"
+            }
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "supportedVersions": [
+            "2026-07-28",
+            "2025-11-25"
+          ],
+          "capabilities": {
+            "tools": {}
+          },
+          "resultType": "complete",
+          "ttlMs": 300000,
+          "cacheScope": "private"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "resultType": "complete",
+          "tools": [
+            {
+              "name": "search",
+              "description": "Find passages in an authorized immutable index. The result includes the exact bundle digest and document references.",
+              "inputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "full_text": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "index": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "default": "hybrid",
+                    "enum": [
+                      "text",
+                      "vector",
+                      "hybrid"
+                    ]
+                  },
+                  "path_prefix": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "maxLength": 8192,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "top_n": {
+                    "default": 5,
+                    "maximum": 50,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "index",
+                  "query"
+                ],
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "effective_mode": {
+                    "enum": [
+                      "text",
+                      "vector",
+                      "hybrid",
+                      "navigation"
+                    ]
+                  },
+                  "hits": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "bundle_digest": {
+                          "$ref": "#/$defs/Digest"
+                        },
+                        "canonical_uri": {
+                          "format": "uri",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "chunk_id": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/ChunkID"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "front_matter": {
+                          "$ref": "#/$defs/FrontMatter"
+                        },
+                        "front_matter_status": {
+                          "enum": [
+                            "present",
+                            "absent",
+                            "invalid"
+                          ]
+                        },
+                        "heading_path": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "index": {
+                          "type": "string"
+                        },
+                        "line_end": {
+                          "minimum": 1,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "line_start": {
+                          "minimum": 1,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "name": {
+                          "$ref": "#/$defs/Name"
+                        },
+                        "references": {
+                          "items": {
+                            "$ref": "#/$defs/Reference"
+                          },
+                          "type": "array"
+                        },
+                        "score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "score_kind": {
+                          "enum": [
+                            "text",
+                            "vector",
+                            "rrf",
+                            "navigation"
+                          ]
+                        },
+                        "source_id": {
+                          "$ref": "#/$defs/SourceID"
+                        },
+                        "text": {
+                          "type": "string"
+                        },
+                        "truncated": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "index",
+                        "bundle_digest",
+                        "chunk_id",
+                        "source_id",
+                        "name",
+                        "heading_path",
+                        "line_start",
+                        "line_end",
+                        "canonical_uri",
+                        "text",
+                        "truncated",
+                        "front_matter_status",
+                        "front_matter",
+                        "score",
+                        "score_kind",
+                        "references"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "index": {
+                    "type": "string"
+                  },
+                  "warnings": {
+                    "items": {
+                      "$ref": "#/$defs/Warning"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "index",
+                  "bundle_digest",
+                  "effective_mode",
+                  "hits",
+                  "warnings"
+                ],
+                "type": "object"
+              }
+            },
+            {
+              "name": "list_indexes",
+              "description": "List the indexes that the caller can access.",
+              "inputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "indexes": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "available_modes": {
+                          "items": {
+                            "enum": [
+                              "text",
+                              "vector",
+                              "hybrid"
+                            ]
+                          },
+                          "type": "array"
+                        },
+                        "bundle_digest": {
+                          "$ref": "#/$defs/Digest"
+                        },
+                        "chunk_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "description": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "document_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "index": {
+                          "type": "string"
+                        },
+                        "revision": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "index",
+                        "description",
+                        "revision",
+                        "bundle_digest",
+                        "document_count",
+                        "chunk_count",
+                        "available_modes"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "indexes"
+                ],
+                "type": "object"
+              }
+            },
+            {
+              "name": "get_chunk",
+              "description": "Fetch one complete chunk by its stable ID and exact bundle digest.",
+              "inputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "chunk_id": {
+                    "$ref": "#/$defs/ChunkID"
+                  },
+                  "index": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "index",
+                  "bundle_digest",
+                  "chunk_id"
+                ],
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "canonical_uri": {
+                    "format": "uri",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "chunk_id": {
+                    "$ref": "#/$defs/ChunkID"
+                  },
+                  "heading_path": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "index": {
+                    "type": "string"
+                  },
+                  "line_end": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "line_start": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/Name"
+                  },
+                  "references": {
+                    "items": {
+                      "$ref": "#/$defs/Reference"
+                    },
+                    "type": "array"
+                  },
+                  "source_id": {
+                    "$ref": "#/$defs/SourceID"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "index",
+                  "bundle_digest",
+                  "chunk_id",
+                  "source_id",
+                  "name",
+                  "text",
+                  "heading_path",
+                  "line_start",
+                  "line_end",
+                  "canonical_uri",
+                  "references"
+                ],
+                "type": "object"
+              }
+            },
+            {
+              "name": "fetch_document",
+              "description": "Fetch one complete document by its logical name. A directory name selects README.md, then llm.txt.",
+              "inputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "index": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/Name"
+                  }
+                },
+                "required": [
+                  "index",
+                  "name"
+                ],
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "canonical_uri": {
+                    "format": "uri",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "front_matter": {
+                    "$ref": "#/$defs/FrontMatter"
+                  },
+                  "front_matter_status": {
+                    "enum": [
+                      "present",
+                      "absent",
+                      "invalid"
+                    ]
+                  },
+                  "index": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/Name"
+                  },
+                  "references": {
+                    "items": {
+                      "$ref": "#/$defs/Reference"
+                    },
+                    "type": "array"
+                  },
+                  "source_id": {
+                    "$ref": "#/$defs/SourceID"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "index",
+                  "bundle_digest",
+                  "name",
+                  "text",
+                  "front_matter_status",
+                  "front_matter",
+                  "references",
+                  "source_id",
+                  "canonical_uri"
+                ],
+                "type": "object"
+              }
+            },
+            {
+              "name": "fetch_root_document",
+              "description": "Fetch the selected root document. README.md has priority over llm.txt.",
+              "inputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "index": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "index"
+                ],
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "canonical_uri": {
+                    "format": "uri",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "front_matter": {
+                    "$ref": "#/$defs/FrontMatter"
+                  },
+                  "front_matter_status": {
+                    "enum": [
+                      "present",
+                      "absent",
+                      "invalid"
+                    ]
+                  },
+                  "index": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/Name"
+                  },
+                  "references": {
+                    "items": {
+                      "$ref": "#/$defs/Reference"
+                    },
+                    "type": "array"
+                  },
+                  "source_id": {
+                    "$ref": "#/$defs/SourceID"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "index",
+                  "bundle_digest",
+                  "name",
+                  "text",
+                  "front_matter_status",
+                  "front_matter",
+                  "references",
+                  "source_id",
+                  "canonical_uri"
+                ],
+                "type": "object"
+              }
+            },
+            {
+              "name": "front_matter",
+              "description": "Fetch typed front matter without document or chunk text.",
+              "inputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "index": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/Name"
+                  }
+                },
+                "required": [
+                  "index",
+                  "name"
+                ],
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "ChunkID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Citation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "canonical_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heading_path": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "line_end": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "line_start": {
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/Name"
+                      },
+                      "source_id": {
+                        "$ref": "#/$defs/SourceID"
+                      }
+                    },
+                    "required": [
+                      "source_id",
+                      "name",
+                      "canonical_uri",
+                      "line_start",
+                      "line_end",
+                      "heading_path"
+                    ],
+                    "type": "object"
+                  },
+                  "Digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Error": {
+                    "allOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "invalid_arguments",
+                              "document_not_found",
+                              "root_document_not_found",
+                              "bundle_version_unavailable",
+                              "index_not_found",
+                              "access_denied",
+                              "front_matter_invalid",
+                              "bundle_corrupt",
+                              "semantic_unavailable",
+                              "query_too_long",
+                              "response_too_large",
+                              "internal_error"
+                            ]
+                          },
+                          "details": {
+                            "type": "object"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "code": {
+                              "const": "front_matter_invalid"
+                            }
+                          },
+                          "required": [
+                            "code"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "properties": {
+                                "diagnostic": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "const": "invalid"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "diagnostic"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "FrontMatter": {
+                    "additionalProperties": true,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ManifestValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/ManifestValue"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "Name": {
+                    "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "Reference": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "available": {
+                        "type": "boolean"
+                      },
+                      "external_uri": {
+                        "format": "uri",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "markdown_link",
+                          "related_doc",
+                          "root_default"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name",
+                      "label",
+                      "anchor",
+                      "available"
+                    ],
+                    "type": "object"
+                  },
+                  "SourceID": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "Warning": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "bundle_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "front_matter": {
+                    "additionalProperties": true,
+                    "properties": {},
+                    "required": [],
+                    "type": "object"
+                  },
+                  "index": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/Name"
+                  },
+                  "status": {
+                    "enum": [
+                      "present",
+                      "absent"
+                    ]
+                  }
+                },
+                "required": [
+                  "index",
+                  "bundle_digest",
+                  "name",
+                  "status",
+                  "front_matter"
+                ],
+                "type": "object"
+              }
+            }
+          ],
+          "ttlMs": 300000,
+          "cacheScope": "private"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "index": "manual",
+            "query": "install",
+            "top_n": 5,
+            "mode": "hybrid"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "tool": "search",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"index\":\"manual\",\"bundle_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"effective_mode\":\"hybrid\",\"hits\":[{\"index\":\"manual\",\"bundle_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"chunk_id\":\"1e775de58b41d4940d01cdcbce6d146d889cc5b693cf14557b87e3f9985d7077\",\"source_id\":\"7fa12fe74806da2aef3b50335cb1fd669a47d806a7d8dfc12986563e1b71e7b2\",\"name\":\"guide.md\",\"heading_path\":[\"Install\"],\"line_start\":7,\"line_end\":7,\"canonical_uri\":null,\"text\":\"See [details](details.md).\",\"truncated\":false,\"front_matter_status\":\"present\",\"front_matter\":{\"related_docs\":[\"details.md\"]},\"score\":0.875,\"score_kind\":\"rrf\",\"references\":[{\"kind\":\"markdown_link\",\"name\":\"details.md\",\"label\":\"details\",\"anchor\":null,\"available\":true,\"external_uri\":null}]}],\"warnings\":[]}"
+            }
+          ],
+          "structuredContent": {
+            "index": "manual",
+            "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "effective_mode": "hybrid",
+            "hits": [
+              {
+                "index": "manual",
+                "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "chunk_id": "1e775de58b41d4940d01cdcbce6d146d889cc5b693cf14557b87e3f9985d7077",
+                "source_id": "7fa12fe74806da2aef3b50335cb1fd669a47d806a7d8dfc12986563e1b71e7b2",
+                "name": "guide.md",
+                "heading_path": [
+                  "Install"
+                ],
+                "line_start": 7,
+                "line_end": 7,
+                "canonical_uri": null,
+                "text": "See [details](details.md).",
+                "truncated": false,
+                "front_matter_status": "present",
+                "front_matter": {
+                  "related_docs": [
+                    "details.md"
+                  ]
+                },
+                "score": 0.875,
+                "score_kind": "rrf",
+                "references": [
+                  {
+                    "kind": "markdown_link",
+                    "name": "details.md",
+                    "label": "details",
+                    "anchor": null,
+                    "available": true,
+                    "external_uri": null
+                  }
+                ]
+              }
+            ],
+            "warnings": []
+          },
+          "isError": false,
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "list_indexes",
+          "arguments": {},
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "tool": "list_indexes",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"indexes\":[{\"index\":\"manual\",\"description\":\"Product manual\",\"revision\":\"rev-7\",\"bundle_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"document_count\":2,\"chunk_count\":3,\"available_modes\":[\"text\",\"vector\",\"hybrid\"]}]}"
+            }
+          ],
+          "structuredContent": {
+            "indexes": [
+              {
+                "index": "manual",
+                "description": "Product manual",
+                "revision": "rev-7",
+                "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "document_count": 2,
+                "chunk_count": 3,
+                "available_modes": [
+                  "text",
+                  "vector",
+                  "hybrid"
+                ]
+              }
+            ]
+          },
+          "isError": false,
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "get_chunk",
+          "arguments": {
+            "index": "manual",
+            "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "chunk_id": "1e775de58b41d4940d01cdcbce6d146d889cc5b693cf14557b87e3f9985d7077"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "tool": "get_chunk",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"index\":\"manual\",\"bundle_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"chunk_id\":\"1e775de58b41d4940d01cdcbce6d146d889cc5b693cf14557b87e3f9985d7077\",\"source_id\":\"7fa12fe74806da2aef3b50335cb1fd669a47d806a7d8dfc12986563e1b71e7b2\",\"name\":\"guide.md\",\"text\":\"# Install\\nSee [details](details.md).\\n\",\"heading_path\":[\"Install\"],\"line_start\":6,\"line_end\":7,\"canonical_uri\":null,\"references\":[{\"kind\":\"markdown_link\",\"name\":\"details.md\",\"label\":\"details\",\"anchor\":null,\"available\":true,\"external_uri\":null}]}"
+            }
+          ],
+          "structuredContent": {
+            "index": "manual",
+            "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "chunk_id": "1e775de58b41d4940d01cdcbce6d146d889cc5b693cf14557b87e3f9985d7077",
+            "source_id": "7fa12fe74806da2aef3b50335cb1fd669a47d806a7d8dfc12986563e1b71e7b2",
+            "name": "guide.md",
+            "text": "# Install\nSee [details](details.md).\n",
+            "heading_path": [
+              "Install"
+            ],
+            "line_start": 6,
+            "line_end": 7,
+            "canonical_uri": null,
+            "references": [
+              {
+                "kind": "markdown_link",
+                "name": "details.md",
+                "label": "details",
+                "anchor": null,
+                "available": true,
+                "external_uri": null
+              }
+            ]
+          },
+          "isError": false,
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "fetch_document",
+          "arguments": {
+            "index": "manual",
+            "name": "/guides/",
+            "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "tool": "fetch_document",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"index\":\"manual\",\"bundle_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"name\":\"guides/README.md\",\"text\":\"# Guides\\n\\nDefault selected for guides/.\\n\",\"front_matter_status\":\"absent\",\"front_matter\":{},\"references\":[],\"source_id\":\"00dba67bf120889da17c7e72a9345678ced91eb91be446f66821c46a603ee581\",\"canonical_uri\":null}"
+            }
+          ],
+          "structuredContent": {
+            "index": "manual",
+            "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "name": "guides/README.md",
+            "text": "# Guides\n\nDefault selected for guides/.\n",
+            "front_matter_status": "absent",
+            "front_matter": {},
+            "references": [],
+            "source_id": "00dba67bf120889da17c7e72a9345678ced91eb91be446f66821c46a603ee581",
+            "canonical_uri": null
+          },
+          "isError": false,
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "method": "tools/call",
+        "params": {
+          "name": "fetch_root_document",
+          "arguments": {
+            "index": "manual"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "tool": "fetch_root_document",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"index\":\"manual\",\"bundle_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"name\":\"README.md\",\"text\":\"# Manual\\n\\nSee /guides/ for the guide.\\n\",\"front_matter_status\":\"absent\",\"front_matter\":{},\"references\":[{\"kind\":\"markdown_link\",\"name\":\"guides/\",\"label\":\"guides\",\"anchor\":null,\"available\":true,\"external_uri\":null}],\"source_id\":\"b4f8e631a4aada9ea771b49f3d0be66e8646b4deaa462e438a31b657ab09b153\",\"canonical_uri\":null}"
+            }
+          ],
+          "structuredContent": {
+            "index": "manual",
+            "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "name": "README.md",
+            "text": "# Manual\n\nSee /guides/ for the guide.\n",
+            "front_matter_status": "absent",
+            "front_matter": {},
+            "references": [
+              {
+                "kind": "markdown_link",
+                "name": "guides/",
+                "label": "guides",
+                "anchor": null,
+                "available": true,
+                "external_uri": null
+              }
+            ],
+            "source_id": "b4f8e631a4aada9ea771b49f3d0be66e8646b4deaa462e438a31b657ab09b153",
+            "canonical_uri": null
+          },
+          "isError": false,
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "method": "tools/call",
+        "params": {
+          "name": "front_matter",
+          "arguments": {
+            "index": "manual",
+            "name": "guide.md"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "tool": "front_matter",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"index\":\"manual\",\"bundle_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"name\":\"guide.md\",\"status\":\"present\",\"front_matter\":{\"related_docs\":[\"details.md\"],\"title\":\"Install\"}}"
+            }
+          ],
+          "structuredContent": {
+            "index": "manual",
+            "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "name": "guide.md",
+            "status": "present",
+            "front_matter": {
+              "related_docs": [
+                "details.md"
+              ],
+              "title": "Install"
+            }
+          },
+          "isError": false,
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "fetch-related-doc",
+        "method": "tools/call",
+        "params": {
+          "name": "fetch_document",
+          "arguments": {
+            "index": "manual",
+            "name": "details.md"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "tool": "fetch_document",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "fetch-related-doc",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"index\":\"manual\",\"bundle_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"name\":\"details.md\",\"text\":\"# Details\\n\\nComplete content.\\n\",\"front_matter_status\":\"absent\",\"front_matter\":{},\"references\":[],\"source_id\":\"ca11de7608979e3bcf3169997ffd8204894deaad58089f16ad21a5c207feca30\",\"canonical_uri\":null}"
+            }
+          ],
+          "structuredContent": {
+            "index": "manual",
+            "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "name": "details.md",
+            "text": "# Details\n\nComplete content.\n",
+            "front_matter_status": "absent",
+            "front_matter": {},
+            "references": [],
+            "source_id": "ca11de7608979e3bcf3169997ffd8204894deaad58089f16ad21a5c207feca30",
+            "canonical_uri": null
+          },
+          "isError": false,
+          "resultType": "complete"
+        }
+      },
+      "sequence": "follows front_matter related_docs"
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "index": "manual",
+            "query": "x",
+            "top_n": 51
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"code\":\"invalid_arguments\",\"message\":\"top_n must be between 1 and 50\"}"
+            }
+          ],
+          "structuredContent": {
+            "code": "invalid_arguments",
+            "message": "top_n must be between 1 and 50"
+          },
+          "isError": true,
+          "resultType": "complete"
+        }
+      },
+      "error_case": "invalid_tool_arguments"
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "doc-missing",
+        "method": "tools/call",
+        "params": {
+          "name": "fetch_document",
+          "arguments": {
+            "index": "manual",
+            "name": "missing.md"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "doc-missing",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"code\":\"document_not_found\",\"message\":\"The document does not exist in this bundle.\"}"
+            }
+          ],
+          "structuredContent": {
+            "code": "document_not_found",
+            "message": "The document does not exist in this bundle."
+          },
+          "isError": true,
+          "resultType": "complete"
+        }
+      },
+      "error_case": "tool_execution"
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "bad-method",
+        "method": "unknown/method",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "bad-method",
+        "error": {
+          "code": -32601,
+          "message": "Method not found"
+        }
+      },
+      "error_case": "jsonrpc_method_not_found"
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "bad-frontmatter",
+        "method": "tools/call",
+        "params": {
+          "name": "front_matter",
+          "arguments": {
+            "index": "manual",
+            "name": "invalid.md"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "bad-frontmatter",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"code\":\"front_matter_invalid\",\"message\":\"The front matter is invalid.\",\"details\":{\"status\":\"invalid\",\"diagnostic\":\"The YAML flow sequence is incomplete.\"}}"
+            }
+          ],
+          "structuredContent": {
+            "code": "front_matter_invalid",
+            "message": "The front matter is invalid.",
+            "details": {
+              "status": "invalid",
+              "diagnostic": "The YAML flow sequence is incomplete."
+            }
+          },
+          "isError": true,
+          "resultType": "complete"
+        }
+      },
+      "error_case": "front_matter_invalid"
+    }
+  ]
+}

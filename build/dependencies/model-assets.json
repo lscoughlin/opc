@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "model_id": "Xenova/all-MiniLM-L6-v2:quantized",
+  "source_repository": "https://huggingface.co/Xenova/all-MiniLM-L6-v2",
+  "license": "Apache-2.0",
+  "license_notice": "build/dependencies/notices/model-Apache-2.0.txt",
+  "model": {
+    "path": "model_quantized.onnx",
+    "size_bytes": 22972370,
+    "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "revision": "da5f6eac91a9596269707e15ec694e50e25a0d14",
+    "source_path": "onnx/model_quantized.onnx",
+    "digest_evidence": "Hugging Face LFS SHA-256 at the immutable revision"
+  },
+  "tokenizer": {
+    "path": "vocab.txt",
+    "size_bytes": 231508,
+    "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vocabulary_size": 30522,
+    "special_token_ids": {
+      "[PAD]": 0,
+      "[UNK]": 100,
+      "[CLS]": 101,
+      "[SEP]": 102,
+      "[MASK]": 103
+    },
+    "upstream_revision": null,
+    "digest_evidence": "measured from the prepared local cache; source revision is unverified"
+  },
+  "runtime": {
+    "name": "ONNX Runtime",
+    "version": "1.24.4",
+    "api_version": 24,
+    "provider": "CPUExecutionProvider",
+    "inputs": {
+      "input_ids": {
+        "type": "int64",
+        "shape": [
+          "batch_size",
+          "sequence_length"
+        ]
+      },
+      "attention_mask": {
+        "type": "int64",
+        "shape": [
+          "batch_size",
+          "sequence_length"
+        ]
+      },
+      "token_type_ids": {
+        "type": "int64",
+        "shape": [
+          "batch_size",
+          "sequence_length"
+        ]
+      }
+    },
+    "output": {
+      "name": "last_hidden_state",
+      "type": "float32",
+      "shape": [
+        "batch_size",
+        "sequence_length",
+        384
+      ]
+    }
+  },
+  "inference_batch_policy": "single_sample",
+  "test_oracle": {
+    "numpy": "2.4.4",
+    "onnxruntime": "1.24.4",
+    "tokenizers": "0.22.2",
+    "inference_batch_policy": "single_sample"
+  }
+}

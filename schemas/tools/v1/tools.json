@@ -1,0 +1,12 @@
+{
+  "contract_version": "opc.tools/1",
+  "tools": [
+    {"name":"search","description":"Find passages in an authorized immutable index. The result includes the exact bundle digest and document references.","input_schema":"search.input.schema.json","output_schema":"search.output.schema.json"},
+    {"name":"list_indexes","description":"List the indexes that the caller can access.","input_schema":"list_indexes.input.schema.json","output_schema":"list_indexes.output.schema.json"},
+    {"name":"get_chunk","description":"Fetch one complete chunk by its stable ID and exact bundle digest.","input_schema":"get_chunk.input.schema.json","output_schema":"get_chunk.output.schema.json"},
+    {"name":"fetch_document","description":"Fetch one complete document by its logical name. A directory name selects README.md, then llm.txt.","input_schema":"fetch_document.input.schema.json","output_schema":"fetch_document.output.schema.json"},
+    {"name":"fetch_root_document","description":"Fetch the selected root document. README.md has priority over llm.txt.","input_schema":"fetch_root_document.input.schema.json","output_schema":"fetch_root_document.output.schema.json"},
+    {"name":"front_matter","description":"Fetch typed front matter without document or chunk text.","input_schema":"front_matter.input.schema.json","output_schema":"front_matter.output.schema.json"}
+  ],
+  "limits": {"query_bytes":8192,"input_json_bytes":1048576,"response_json_bytes":8388608,"document_bytes":4194304,"default_top_n":5,"maximum_top_n":50}
+}

@@ -1,0 +1,3 @@
+This file loses root selection when README.md is present.
+
+It retains a Markdown-style link: [guide](docs/guide.md).

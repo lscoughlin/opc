@@ -1,0 +1,9 @@
+{
+  "aliases": {
+    "guide.md": "guide.md"
+  },
+  "publishable_names": [
+    "guide.md"
+  ],
+  "expected_error": "alias_conflict"
+}

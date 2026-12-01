@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:opc:schema:tools:v1:error",
+  "title": "OPC tool error",
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_arguments",
+            "document_not_found",
+            "chunk_not_found",
+            "root_document_not_found",
+            "bundle_version_unavailable",
+            "unsupported_bundle_version",
+            "index_not_found",
+            "access_denied",
+            "front_matter_invalid",
+            "bundle_corrupt",
+            "semantic_unavailable",
+            "cancelled",
+            "deadline_exceeded",
+            "resource_limit_exceeded",
+            "overloaded",
+            "query_too_long",
+            "response_too_large",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "if": {
+        "properties": {
+          "code": {
+            "const": "front_matter_invalid"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "details": {
+            "required": [
+              "status",
+              "diagnostic"
+            ],
+            "properties": {
+              "status": {
+                "const": "invalid"
+              },
+              "diagnostic": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+bool_true: true
+bool_false: false
+null_word: null
+null_tilde: ~
+integer: 42
+hex_integer: 0x2a
+octal_integer: 0o52
+finite_float: 1.25
+quoted_number: "42"
+quoted_bool: 'true'
+timestamp_like: 2026-10-27
+explicit_string: !!str 2026-10-27
+explicit_null: !!null null
+explicit_bool: !!bool true
+explicit_int: !!int 12
+explicit_float: !!float 1.5

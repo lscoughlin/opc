@@ -1,0 +1,20 @@
+{
+  "index": "manual",
+  "bundle_digest": "f97a6eff1e70c9c2adf3fdda3f242ce646feaec2331611192785f5d6ef9c323b",
+  "name": "README.md",
+  "text": "# Manual\n\nSee /guides/ for the guide.\n",
+  "front_matter_status": "absent",
+  "front_matter": {},
+  "references": [
+    {
+      "kind": "markdown_link",
+      "name": "guides/",
+      "label": "guides",
+      "anchor": null,
+      "available": true,
+      "external_uri": null
+    }
+  ],
+  "source_id": "b4f8e631a4aada9ea771b49f3d0be66e8646b4deaa462e438a31b657ab09b153",
+  "canonical_uri": null
+}

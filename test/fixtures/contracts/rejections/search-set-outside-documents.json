@@ -1,0 +1,11 @@
+{
+  "documents": [
+    "README.md",
+    "guide.md"
+  ],
+  "expected_error": "search_set_not_subset_of_documents",
+  "search": [
+    "README.md",
+    "private.md"
+  ]
+}

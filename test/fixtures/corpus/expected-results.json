@@ -1,0 +1,135 @@
+{
+  "fixture_version": "opc.corpus-fixtures/1",
+  "corpus_root": "test/fixtures/corpus",
+  "publishable_documents": [
+    "README.md",
+    "llm.txt",
+    "docs/guide.md",
+    "docs/space and ü.md",
+    "manuals/README.md",
+    "manuals/llm.txt",
+    "other/README.md",
+    "metadata/empty.md",
+    "metadata/absent.md",
+    "metadata/invalid.md",
+    "metadata/related-spaced-key.md",
+    "llm-only/llm.txt",
+    "navigation/README.md",
+    "navigation/start.md",
+    "navigation/middle.md",
+    "navigation/guide.md"
+  ],
+  "searchable_documents": [
+    "README.md",
+    "docs/guide.md",
+    "docs/space and ü.md",
+    "manuals/README.md",
+    "other/README.md"
+  ],
+  "search_exclusions": ["navigation/**"],
+  "root_selection": {
+    "/": {"available": ["README.md", "llm.txt"], "selected": "README.md"},
+    "profile:readme-preferred": {"root": "profiles/readme-preferred/", "available": ["README.md", "llm.txt"], "selected": "README.md"},
+    "profile:llm-fallback": {"root": "profiles/llm-fallback/", "available": ["llm.txt"], "selected": "llm.txt"},
+    "profile:no-root": {"root": "profiles/no-root/", "available": ["guide.md"], "selected": null}
+  },
+  "directory_defaults": {
+    "manuals/": "manuals/README.md",
+    "llm-only/": "llm-only/llm.txt",
+    "missing/": null
+  },
+  "document_names": {
+    "/docs/guide.md": "docs/guide.md",
+    "docs/space%20and%20%C3%BC.md": "docs/space and ü.md",
+    "missing/guide.md": null,
+    "../../outside.md": "reject_root_escape",
+    "bad%2Fescape%ZZ.md": "reject_malformed_escape",
+    "docs/guide.md?raw=1": "reject_query_component"
+  },
+  "references": {
+    "README.md": [
+      {"kind": "markdown_link", "name": "docs/guide.md", "label": "guide", "anchor": "limits", "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "manuals/README.md", "label": "directory manual", "anchor": null, "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "other/README.md", "label": "same-name manual", "anchor": null, "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "docs/space and ü.md", "label": "encoded name", "anchor": null, "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "https://example.invalid/reference", "label": "external reference", "anchor": null, "available": false, "external_uri": "https://example.invalid/reference"},
+      {"kind": "markdown_link", "name": "docs/guide.md", "label": "second guide", "anchor": "details", "available": true, "external_uri": null},
+      {"kind": "related_doc", "name": "docs/guide.md", "label": null, "anchor": null, "available": true, "external_uri": null},
+      {"kind": "related_doc", "name": "manuals/README.md", "label": null, "anchor": null, "available": true, "external_uri": null}
+    ],
+    "docs/guide.md": [
+      {"kind": "markdown_link", "name": "manuals/README.md", "label": "the directory default", "anchor": null, "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "README.md", "label": "root", "anchor": null, "available": true, "external_uri": null}
+    ],
+    "navigation/start.md": [
+      {"kind": "markdown_link", "name": "navigation/start.md", "label": "same-document anchor", "anchor": "start", "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "navigation/guide.md", "label": "query target", "anchor": "details", "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "navigation/README.md", "label": "directory default", "anchor": null, "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "navigation/middle.md", "label": "middle page", "anchor": "step", "available": true, "external_uri": null},
+      {"kind": "markdown_link", "name": "mailto:reader@example.invalid", "label": "external mail", "anchor": null, "available": false, "external_uri": "mailto:reader@example.invalid"},
+      {"kind": "markdown_link", "name": "navigation/not-published.md", "label": "missing page", "anchor": null, "available": false, "external_uri": null},
+      {"kind": "markdown_link", "name": "README.md", "label": "root reference", "anchor": "fixture", "available": true, "external_uri": null}
+    ],
+    "navigation/middle.md": [
+      {"kind": "markdown_link", "name": "navigation/start.md", "label": "cycle back", "anchor": null, "available": true, "external_uri": null}
+    ],
+    "metadata/related-spaced-key.md": [
+      {"kind": "related_doc", "name": "docs/guide.md", "label": null, "anchor": null, "available": true, "external_uri": null}
+    ]
+  },
+  "front_matter": {
+    "README.md": {"status": "present", "value": {"title": "OPC fixture corpus", "related_docs": ["docs/guide.md", "/manuals/README.md"], "tags": ["root", "fixture"]}},
+    "docs/guide.md": {"status": "present", "value": {"title": "Guide", "owner": {"name": "Ada", "active": true}, "limits": [5, null]}},
+    "metadata/empty.md": {"status": "present", "value": {}},
+    "metadata/absent.md": {"status": "absent", "value": {}},
+    "metadata/invalid.md": {"status": "invalid", "value": null, "error": "front_matter_invalid"}
+  },
+  "front_matter_response_exclusions": [
+    "GUIDE_BODY_MUST_NOT_APPEAR_IN_FRONT_MATTER",
+    "EMPTY_BODY_MUST_NOT_APPEAR_IN_FRONT_MATTER",
+    "ABSENT_BODY_MUST_NOT_APPEAR_IN_FRONT_MATTER",
+    "INVALID_BODY_MUST_NOT_APPEAR_IN_FRONT_MATTER"
+  ],
+  "ignored_document_references": [
+    {"source": "README.md", "target": "assets/sample.png", "reason": "image"},
+    {"source": "README.md", "target": "missing.md", "reason": "code_fence"},
+    {"source": "navigation/start.md", "target": "chart.svg", "reason": "image"},
+    {"source": "navigation/start.md", "target": "also-missing.md", "reason": "code_fence"}
+  ],
+  "fetchable_only_documents": [
+    "navigation/README.md",
+    "navigation/start.md",
+    "navigation/middle.md",
+    "navigation/guide.md"
+  ],
+  "link_policy_cases": {
+    "query_is_not_part_of_name": {"target": "guide.md?view=1#details", "name": "navigation/guide.md", "anchor": "details"},
+    "fragment_only_uses_source": {"target": "#start", "name": "navigation/start.md", "anchor": "start"},
+    "cycle": ["navigation/start.md", "navigation/middle.md", "navigation/start.md"],
+    "missing_target": {"name": "navigation/not-published.md", "available": false},
+    "strict_policy": "rejects unresolved references",
+    "report_only_policy": "records unresolved references without stopping publication"
+  },
+  "aliases": {
+    "valid": {"quickstart.md": "docs/guide.md"},
+    "valid_target_is_publishable": true,
+    "invalid_build_fixtures": [
+      "build-alias-missing-target.json",
+      "build-alias-chain.json",
+      "build-alias-shadow.json",
+      "build-alias-default.json"
+    ]
+  },
+  "fetch_size_limits": {
+    "maximum_document_utf8_bytes": 4194304,
+    "maximum_response_json_bytes": 8388608,
+    "response_measurement": "complete document and metadata after JSON escaping",
+    "boundary_case": "generated serializer fixture is required"
+  },
+  "notes": [
+    "This manifest describes expected parser and resolver results; it is not an integration test result.",
+    "Both root candidates are present. README.md has priority.",
+    "Duplicate README.md basenames require full canonical names.",
+    "The profiles directory contains separate root-selection inputs; each profile path is its own corpus root."
+  ]
+}

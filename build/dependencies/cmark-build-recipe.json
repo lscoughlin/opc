@@ -1,0 +1,59 @@
+{
+  "release": "cmark 0.31.2",
+  "commit": "eec0eeba6d31189fd828314576494566d539b1e3",
+  "library": "out/cmark-build/libcmark.a",
+  "probe": "out/cmark-build/cmark_sourcepos_probe",
+  "build_type": "static Release profile",
+  "cmake_available": false,
+  "compiler": "Apple clang 21",
+  "compile_flags": [
+    "-std=c99",
+    "-O3",
+    "-DNDEBUG",
+    "-Wall",
+    "-Wextra",
+    "-pedantic",
+    "-Wstrict-prototypes",
+    "-fPIC",
+    "-fvisibility=hidden",
+    "-DCMARK_STATIC_DEFINE"
+  ],
+  "library_sources": [
+    "blocks.c",
+    "buffer.c",
+    "cmark.c",
+    "cmark_ctype.c",
+    "commonmark.c",
+    "houdini_href_e.c",
+    "houdini_html_e.c",
+    "houdini_html_u.c",
+    "html.c",
+    "inlines.c",
+    "iterator.c",
+    "latex.c",
+    "man.c",
+    "node.c",
+    "references.c",
+    "render.c",
+    "scanners.c",
+    "utf8.c",
+    "xml.c"
+  ],
+  "archive_command": [
+    "ar",
+    "rcs",
+    "out/cmark-build/libcmark.a",
+    "out/cmark-build/obj/*.o"
+  ],
+  "probe_compile_flags": [
+    "-std=c99",
+    "-O2",
+    "-DNDEBUG",
+    "-DCMARK_STATIC_DEFINE"
+  ],
+  "generated_headers": {
+    "cmark_version.h": "src/cmark_version.h.in with PROJECT_VERSION_MAJOR=0, MINOR=31, PATCH=2",
+    "cmark_export.h": "static-build export definition; CMARK_EXPORT is empty with CMARK_STATIC_DEFINE"
+  },
+  "probe_result": "cmark heading source position and cleanup passed"
+}

@@ -1,0 +1,190 @@
+# OPC dependency pins and prepared artifact evidence
+# Source hashes are upstream source archive SHA-256 values when available.
+# Installed library hashes identify the exact local binary that was probed.
+# Homebrew source hashes came from `brew info --json=v2`; library hashes came
+# from `shasum -a 256`. C probes used clang C11 with -Wall -Wextra -Werror.
+# The Pascal ONNX probe used Free Pascal with Delphi mode and UTF-8 strings.
+schema: 1
+compiler:
+  name: Free Pascal Compiler
+  version: 3.2.4
+  build_banner: Free Pascal Compiler version 3.2.4-rc2 [2026/08/26]
+  build_date: 2026-08-26
+  host: aarch64-darwin
+  source: https://www.freepascal.org/download.html
+  evidence: local fpc -i output; http2server v0.26.0 toolchain.md
+lazarus:
+  version: 4.0
+  source: https://www.lazarus-ide.org/
+  status: installed and selected
+  evidence: local lazbuild --version
+  license: GPL-2.0-or-later
+embedding_model:
+  name: Xenova/all-MiniLM-L6-v2:quantized
+  manifest: build/dependencies/model-assets.json
+  manifest_sha256: 857c488c6179a56f312656d744fdf9ea15b32ce7d544b2b20c09150937366038
+  local_cache: ~/.cache/clarity/models/all-MiniLM-L6-v2
+  staged_path: assets/models/all-MiniLM-L6-v2
+  model_revision: da5f6eac91a9596269707e15ec694e50e25a0d14
+  model_sha256: afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1
+  tokenizer_sha256: 07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3
+  tokenizer_revision: unverified local asset identity by sha256
+  runtime_version: 1.24.4
+  runtime_api_version: 24
+  license: Apache-2.0
+  notice: build/dependencies/notices/model-Apache-2.0.txt
+http:
+  name: http2server
+  version: 0.26.0
+  revision: 289b74b8f13f6c543c0d2fd38bf35013e95c98c9
+  source: https://github.com/lscoughlin/http2server.git
+  tree_manifest: build/dependencies/http2server.tree.json
+  tree_manifest_sha256: 3cba9a97238bd62e90afb2edaba04f3a52b2d144b9cbc7e65f8d0f99f9f8f591
+  status: source tree prepared from local git object database and content-checked
+  license: LGPL-2.1-only WITH Independent-modules-exception
+  notice: build/dependencies/notices/http2server-LICENSE
+http_transitive:
+  name: mORMot2
+  revision: b2b195da1e0580058672a88620ef71bb47283eb1
+  source: https://github.com/synopse/mORMot2.git
+  tree_manifest: build/dependencies/mORMot2.tree.json
+  tree_manifest_sha256: 45eb4c787879312d1bd125cde2c4ab739da7b68926cb81a224d1816f0223b9c7
+  status: source tree prepared from local git object database and content-checked
+  license: MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later
+  notice: build/dependencies/notices/mORMot2-LICENCE.md
+pascal_compile_flags:
+  shared: -Mdelphi -Sh -Sa -Sc -Sd -gl -vewnhibq
+  debug: -O- -g -gl -dOPC_BUILD_MODE_DEBUG
+  release: -O2 -XX -CX -g- -dOPC_BUILD_MODE_RELEASE
+openssl:
+  name: OpenSSL
+  version: 3.5.9
+  source: https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz
+  source_sha256: 603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
+  license: Apache-2.0
+  notice: build/dependencies/notices/openssl-LICENSE.txt
+  host_architecture: arm64-darwin
+  runtime_dependencies: libcrypto.3.dylib, libSystem.B.dylib
+  build_flags: Homebrew bottle; build flags are not available in the installed receipt
+  installed_library_sha256:
+    libssl.3.dylib: a9727e1a8d39f34d0ab892d389518555f665bbb3d218dc371832c046194feccf
+    libcrypto.3.dylib: e33ec992b3bb291f26b919a89880f307eef3d15339253fab6ec60464a85f16db
+  status: local OpenSSL 3 runtime libraries found
+native:
+  sqlite:
+    version: 3.54.1
+    source: https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz
+    source_sha256: 926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e
+    installed_library_sha256: 71fe46b392955c6149b0b35d8d5008989dc41457c8c7d0091201d11d9a2a0d6b
+    license: blessing
+    notice: build/dependencies/notices/sqlite-blessing.txt
+    host_architecture: arm64-darwin
+    runtime_dependencies: libz.1.dylib, libSystem.B.dylib
+    build_flags: Homebrew bottle; build flags are not available in the installed receipt
+    abi_probe: FTS5 virtual table, prepared statement, finalization, and error cleanup passed
+  libyaml:
+    version: 0.2.5
+    source: https://github.com/yaml/libyaml/archive/refs/tags/0.2.5.tar.gz
+    source_sha256: fa240dbf262be053f3898006d502d514936c818e422afdcf33921c63bed9bf2e
+    installed_library_sha256: 8d6a60c8d8b91810f60e3fa1094d8c01fe79dad0f787fce8c1dbd59cccee99bb
+    license: MIT
+    notice: build/dependencies/notices/libyaml-LICENSE
+    host_architecture: arm64-darwin
+    runtime_dependencies: libSystem.B.dylib
+    build_flags: Homebrew bottle; build flags are not available in the installed receipt
+    abi_probe: mapping parse and parser error cleanup passed
+  utf8proc:
+    version: 2.12.0
+    source: https://github.com/JuliaStrings/utf8proc
+    release: v2.12.0
+    revision: 79cdd5ab40c79afa559f689ffc13b76812dee1ac
+    upstream_tree: c690084ec566926a10000e00ee49d90fe48cc441
+    tree_manifest: build/dependencies/utf8proc.tree.json
+    tree_manifest_sha256: bd3d75d1b84f295b730ae4ad4f3fd3e75124ac9eb8392ebfd5f7ea5eb2477ed6
+    source_manifest: build/dependencies/utf8proc-source-manifest.json
+    unicode_version: 18.0.0
+    license: MIT (Expat), public software group terms, and Unicode data notice
+    notice: build/dependencies/notices/utf8proc-LICENSE.md
+    source_files:
+      - utf8proc.c
+      - utf8proc.h
+      - utf8proc_data.c
+      - NEWS.md
+      - LICENSE.md
+    normalization_test:
+      path: test/fixtures/unicode/NormalizationTest-18.0.0.txt
+      sha256: 25a50d816764b04abfb4a646d3eb2b2a803284c3873d9a06757b94fe4513dde3
+      source: https://github.com/unicode-org/unicodetools
+      revision: 578f6c0516f5f268292ebda50b51848407a06478
+      upstream_tree: 12de0ed50192c83add27ae0f8151469e11ab3d88
+      git_blob_sha1: 730c1a013ac78f6a63118e670c72556d4f112eab
+    build_recipe: build/dependencies/utf8proc-build-recipe.json
+    build_flags: C99 -O2 -fPIC; utf8proc.c includes generated Unicode data
+    abi_probe: properties and 20,171 Unicode 18 normalization rows pass, including explicit-length cases
+  cmark:
+    version: 0.31.2
+    source: https://github.com/commonmark/cmark
+    revision: eec0eeba6d31189fd828314576494566d539b1e3
+    source_manifest: build/dependencies/cmark-source-manifest.json
+    tree_manifest: build/dependencies/cmark.tree.json
+    tree_manifest_sha256: 45a4cd3bc6daaac20d13ad4efcc2ccf478efba66f1f69803165af81eed96ece8
+    license: BSD-2-Clause
+    notice: build/dependencies/notices/cmark-COPYING
+    build_recipe: build/dependencies/cmark-build-recipe.json
+    abi_probe: source-position and parser cleanup probe passed
+    status: official pinned source subset staged and content-checked
+  onnxruntime:
+    version: 1.24.4
+    source: https://pypi.org/project/onnxruntime/1.24.4/
+    installed_library_sha256: a88607d0b0faa0aa79a3ab37d428abe4f2959b3ed8c0f454707346c05ed4b9c0
+    license: MIT
+    notice: build/dependencies/notices/onnxruntime-LICENSE
+    host_architecture: arm64-darwin
+    runtime_dependencies: CoreML.framework, Foundation.framework, CoreFoundation.framework, libc++.1.dylib, libSystem.B.dylib
+    revision: 2d924974ef147392ced8409d36bd6d2e7fcc8a74
+    headers:
+      - path: include/onnxruntime_c_api.h
+        source: https://github.com/microsoft/onnxruntime/blob/v1.24.4/include/onnxruntime/core/session/onnxruntime_c_api.h
+        sha256: 9ed0d7054a4e74249467365b25b415d36f51a44a6349e2a994a1812e4723d1e2
+      - path: include/onnxruntime_ep_c_api.h
+        source: https://github.com/microsoft/onnxruntime/blob/v1.24.4/include/onnxruntime/core/session/onnxruntime_ep_c_api.h
+        sha256: e94ac3490697bdb107844fa9d403952ee7136134132a057eae5c1207b57ce352
+    tree_manifest: build/dependencies/onnxruntime.tree.json
+    tree_manifest_sha256: a7dbf4ceede073b2ef9ca1eb582dc3e4aafa95d06c5405535c90db15d7f91832
+    abi_probe: version 1.24.4, API 24, environment/options create and release, missing-model failure status release
+    status: official headers and a local arm64-darwin library are staged and content-checked
+  usearch:
+    version: 2.21.0
+    source: https://github.com/unum-cloud/USearch.git
+    release: https://github.com/unum-cloud/USearch/releases/tag/v2.21.0
+    revision: fd6279af6bc205baab1e0ad48651cc0f875cdb7d
+    upstream_tree: fdb852c987a0bdefd627af5df35fa45fe024a53b
+    tree_manifest: build/dependencies/usearch.tree.json
+    tree_manifest_sha256: 1f3b5d0bb11b7178dea64c49a9383818d7f8687ee9e86b5215c2c368be80def1
+    license: Apache-2.0
+    notice: build/dependencies/notices/USearch-LICENSE
+    source_files:
+      - c/usearch.h
+      - c/lib.cpp
+      - include/usearch/index.hpp
+      - include/usearch/index_dense.hpp
+      - include/usearch/index_plugins.hpp
+      - LICENSE
+    abi_probe: init, add, query, save, load, and handle cleanup pass; missing-file failure status checked
+    build_flags: c++17 -O2 -DNDEBUG -fPIC -DUSEARCH_USE_SIMSIMD=0 -DUSEARCH_USE_FP16LIB=0; C probe uses C11 -Wall -Wextra -Werror
+    host_architecture: arm64-darwin
+    runtime_dependencies: libc++ and libSystem
+    status: official C API source and headers are staged and content-checked; prepared C API library builds on this host
+
+nodepusher:
+  name: NodePusher
+  version: 0.2.0
+  revision: ce0882812cc1fa74e80505493432c78f895a5b21
+  source: https://github.com/lscoughlin/NodePusher.git
+  release: https://github.com/lscoughlin/NodePusher/releases/tag/v0.2.0
+  release_checked: 2026-10-28
+  tree_manifest: build/dependencies/nodepusher.tree.json
+  tree_manifest_sha256: d6d878d054a7cc2825c12c0b29d25fce04d5da7d2554a172bf092f2b5873292c
+  status: release commit exported from the local git object database
+  license: Apache-2.0
+  notice: build/dependencies/notices/NodePusher-LICENSE

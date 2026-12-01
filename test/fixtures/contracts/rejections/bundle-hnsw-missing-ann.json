@@ -1,0 +1,73 @@
+{
+  "builder_version": "1.0.0",
+  "bundle_digest": "bc672a0bef2e94cf7aec271ead9959f5a27a6c499c2bd600969efd26c5fca48b",
+  "citation_policy": "repository_relative",
+  "corpus_revision": "rev-7",
+  "counts": {
+    "chunks": 1,
+    "packaged_documents": 2,
+    "searchable_documents": 1,
+    "vectors": 1
+  },
+  "description": "Fixture bundle",
+  "embedding": {
+    "dimensions": 1,
+    "document_recipe": "fixture document recipe",
+    "model_id": "fixture-model",
+    "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "normalization": "l2",
+    "pooling": "mean",
+    "query_recipe": "fixture query recipe",
+    "token_limit": 128,
+    "tokenizer_id": "fixture-tokenizer",
+    "tokenizer_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "files": [
+    {
+      "path": "documents.sqlite",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "size_bytes": 4096
+    },
+    {
+      "path": "vectors.f32",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "size_bytes": 4
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "size_bytes": 128
+    },
+    {
+      "path": "vectors.usearch",
+      "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "size_bytes": 12
+    }
+  ],
+  "index": "manual",
+  "minimum_reader_version": "1.0.0",
+  "provenance": {
+    "sources": [
+      "README.md"
+    ]
+  },
+  "root_document": "README.md",
+  "root_selection_policy": "opc.root/1",
+  "schema_version": "opc.bundle/1",
+  "search_profile": "hnsw",
+  "text": {
+    "candidate_count": 40,
+    "chunking_policy": "md-1",
+    "fts_schema_version": 1,
+    "rrf_constant": 60,
+    "tokenizer": "unicode61"
+  },
+  "vector_layout": {
+    "dimensions": 1,
+    "dtype": "float32-le",
+    "normalized": true,
+    "path": "vectors.f32",
+    "row_map": "sqlite:passages.vector_row",
+    "rows": 1
+  }
+}

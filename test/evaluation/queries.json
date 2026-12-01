@@ -1,0 +1,54 @@
+{
+  "schema_version": "opc.retrieval-evaluation/1",
+  "queries": [
+    {
+      "id": "lexical-verification",
+      "query": "deterministic verification",
+      "relevant": ["guide.md"],
+      "modes": ["text", "hybrid"]
+    },
+    {
+      "id": "semantic-repeatable-checking",
+      "query": "repeatable checking of a generated index",
+      "relevant": ["guide.md", "long.md"],
+      "modes": ["text", "vector", "hybrid"]
+    },
+    {
+      "id": "mixed-root-overview",
+      "query": "Tiny corpus",
+      "relevant": ["README.md"],
+      "modes": ["text", "vector", "hybrid"]
+    },
+    {
+      "id": "heading-only",
+      "query": "Long Evaluation Guide",
+      "relevant": ["long.md"],
+      "modes": ["text", "vector", "hybrid"]
+    },
+    {
+      "id": "long-document",
+      "query": "deterministic package verification",
+      "relevant": ["long.md"],
+      "modes": ["text", "vector", "hybrid"]
+    },
+    {
+      "id": "heading-only-guide",
+      "query": "Guide",
+      "relevant": ["guide.md"],
+      "modes": ["text", "vector", "hybrid"]
+    },
+    {
+      "id": "scoped-verification",
+      "query": "verification",
+      "path_prefix": "guide.md",
+      "relevant": ["guide.md"],
+      "modes": ["text", "vector", "hybrid"]
+    },
+    {
+      "id": "root-navigation",
+      "query": "/",
+      "relevant": ["README.md"],
+      "modes": ["text"]
+    }
+  ]
+}

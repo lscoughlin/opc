@@ -1,0 +1,383 @@
+{
+  "$defs": {
+    "ChunkID": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_uri": {
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heading_path": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "line_end": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "line_start": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "source_id": {
+          "$ref": "#/$defs/SourceID"
+        }
+      },
+      "required": [
+        "source_id",
+        "name",
+        "canonical_uri",
+        "line_start",
+        "line_end",
+        "heading_path"
+      ],
+      "type": "object"
+    },
+    "Digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Error": {
+      "allOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "invalid_arguments",
+                "document_not_found",
+                "chunk_not_found",
+                "root_document_not_found",
+                "bundle_version_unavailable",
+                "unsupported_bundle_version",
+                "index_not_found",
+                "access_denied",
+                "front_matter_invalid",
+                "bundle_corrupt",
+                "semantic_unavailable",
+                "cancelled",
+                "deadline_exceeded",
+                "resource_limit_exceeded",
+                "overloaded",
+                "query_too_long",
+                "response_too_large",
+                "internal_error"
+              ]
+            },
+            "details": {
+              "type": "object"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "front_matter_invalid"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "properties": {
+                  "diagnostic": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "const": "invalid"
+                  }
+                },
+                "required": [
+                  "status",
+                  "diagnostic"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FrontMatter": {
+      "additionalProperties": true,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "ManifestValue": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ManifestValue"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/ManifestValue"
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "Name": {
+      "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "external_uri": {
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "markdown_link",
+            "related_doc",
+            "root_default"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "label",
+        "anchor",
+        "available"
+      ],
+      "type": "object"
+    },
+    "SourceID": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bundle_digest": {
+      "$ref": "#/$defs/Digest"
+    },
+    "effective_mode": {
+      "enum": [
+        "text",
+        "vector",
+        "hybrid",
+        "navigation"
+      ]
+    },
+    "hits": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle_digest": {
+            "$ref": "#/$defs/Digest"
+          },
+          "canonical_uri": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chunk_id": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ChunkID"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "front_matter": {
+            "$ref": "#/$defs/FrontMatter"
+          },
+          "front_matter_status": {
+            "enum": [
+              "present",
+              "absent",
+              "invalid"
+            ]
+          },
+          "heading_path": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "index": {
+            "type": "string"
+          },
+          "line_end": {
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "line_start": {
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "$ref": "#/$defs/Name"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/$defs/Reference"
+            },
+            "type": "array"
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "score_kind": {
+            "enum": [
+              "text",
+              "vector",
+              "rrf",
+              "navigation"
+            ]
+          },
+          "source_id": {
+            "$ref": "#/$defs/SourceID"
+          },
+          "text": {
+            "type": "string"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "index",
+          "bundle_digest",
+          "chunk_id",
+          "source_id",
+          "name",
+          "heading_path",
+          "line_start",
+          "line_end",
+          "canonical_uri",
+          "text",
+          "truncated",
+          "front_matter_status",
+          "front_matter",
+          "score",
+          "score_kind",
+          "references"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "index": {
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/Warning"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "index",
+    "bundle_digest",
+    "effective_mode",
+    "hits",
+    "warnings"
+  ],
+  "type": "object"
+}

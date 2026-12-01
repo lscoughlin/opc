@@ -1,0 +1,21 @@
+services:
+  opc-mcp:
+    image: opc-mcp:release
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ${OPC_BASE_IMAGE:?set an approved immutable Linux base image}
+    command: ["--config", "/etc/opc/runtime.json", "--transport", "http"]
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./runtime-package:/opt/opc:ro
+      - ./runtime.json:/etc/opc/runtime.json:ro
+      - ./bundles:/srv/opc/bundles:ro
+      - ./models:/srv/opc/models:ro
+      - ./tls:/etc/opc/tls:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    restart: unless-stopped

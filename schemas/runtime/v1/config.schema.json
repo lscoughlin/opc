@@ -1,0 +1,643 @@
+{
+  "$defs": {
+    "ChunkID": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_uri": {
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heading_path": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "line_end": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "line_start": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "source_id": {
+          "$ref": "#/$defs/SourceID"
+        }
+      },
+      "required": [
+        "source_id",
+        "name",
+        "canonical_uri",
+        "line_start",
+        "line_end",
+        "heading_path"
+      ],
+      "type": "object"
+    },
+    "Digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Error": {
+      "allOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "invalid_arguments",
+                "document_not_found",
+                "root_document_not_found",
+                "bundle_version_unavailable",
+                "index_not_found",
+                "access_denied",
+                "front_matter_invalid",
+                "bundle_corrupt",
+                "semantic_unavailable",
+                "query_too_long",
+                "response_too_large",
+                "internal_error"
+              ]
+            },
+            "details": {
+              "type": "object"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "front_matter_invalid"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "properties": {
+                  "diagnostic": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "const": "invalid"
+                  }
+                },
+                "required": [
+                  "status",
+                  "diagnostic"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FrontMatter": {
+      "additionalProperties": true,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "ManifestValue": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ManifestValue"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/ManifestValue"
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "Name": {
+      "description": "Logical root-relative UTF-8 document name. A leading slash is optional. A trailing slash selects a directory default.",
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "external_uri": {
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "markdown_link",
+            "related_doc",
+            "root_default"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "label",
+        "anchor",
+        "available"
+      ],
+      "type": "object"
+    },
+    "SourceID": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:opc:schema:runtime:v1:config",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "transport": {
+            "enum": [
+              "http",
+              "both"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "http"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "access_policy": {
+            "properties": {
+              "mode": {
+                "const": "mutual_tls"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "access_policy": {
+            "properties": {
+              "allowed_identities": {
+                "items": {
+                  "format": "uri",
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "access_policy": {
+            "properties": {
+              "mode": {
+                "const": "trusted_ingress"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "access_policy": {
+            "properties": {
+              "identity_header": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "trusted_ingress_cidrs": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "trusted_ingress_cidrs",
+              "identity_header"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "access_policy": {
+            "properties": {
+              "mode": {
+                "const": "mutual_tls"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "http": {
+            "required": [
+              "tls"
+            ]
+          }
+        },
+        "required": [
+          "http"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "http": {
+            "properties": {
+              "origin_policy": {
+                "const": "allow_list"
+              }
+            },
+            "required": [
+              "origin_policy"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "http": {
+            "required": [
+              "allowed_origins"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "access_policy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_identities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "identity_header": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "private_network",
+            "mutual_tls",
+            "trusted_ingress"
+          ]
+        },
+        "trusted_ingress_cidrs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "allowed_identities"
+      ],
+      "type": "object"
+    },
+    "http": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_origins": {
+          "items": {
+            "format": "uri",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "bind_address": {
+          "default": "127.0.0.1",
+          "type": "string"
+        },
+        "max_body_bytes": {
+          "const": 1048576
+        },
+        "max_handlers": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_header_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "origin_policy": {
+          "enum": [
+            "same_origin_or_absent",
+            "allow_list"
+          ]
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "tls": {
+          "additionalProperties": false,
+          "properties": {
+            "client_ca_file": {
+              "type": "string"
+            },
+            "private_key_file": {
+              "type": "string"
+            },
+            "server_certificate_file": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "server_certificate_file",
+            "private_key_file",
+            "client_ca_file"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "bind_address",
+        "port",
+        "max_handlers",
+        "max_body_bytes",
+        "max_header_bytes",
+        "origin_policy"
+      ],
+      "type": "object"
+    },
+    "indexes": {
+      "contains": {
+        "not": {
+          "properties": {
+            "allowed": {
+              "const": false
+            }
+          },
+          "required": [
+            "allowed"
+          ]
+        }
+      },
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "default": true,
+            "type": "boolean"
+          },
+          "bundle_directory": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "expected_bundle_digest": {
+            "$ref": "#/$defs/Digest"
+          },
+          "name": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "bundle_directory",
+          "expected_bundle_digest"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "limits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_detached_sse": {
+          "maximum": 1024,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_in_flight": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_inference_in_flight": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_input_json_bytes": {
+          "const": 1048576
+        },
+        "max_query_bytes": {
+          "const": 8192
+        },
+        "max_response_json_bytes": {
+          "const": 8388608
+        },
+        "max_sse_queue_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "request_timeout_ms": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "shutdown_drain_timeout_ms": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_query_bytes",
+        "max_input_json_bytes",
+        "max_response_json_bytes",
+        "max_in_flight",
+        "max_inference_in_flight",
+        "max_detached_sse",
+        "max_sse_queue_bytes",
+        "request_timeout_ms",
+        "shutdown_drain_timeout_ms"
+      ],
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "max_detached_sse": {
+                "minimum": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "max_sse_queue_bytes": {
+                "minimum": 8388640
+              }
+            }
+          }
+        }
+      ]
+    },
+    "models": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "directory": {
+            "type": "string"
+          },
+          "model_sha256": {
+            "$ref": "#/$defs/Digest"
+          },
+          "tokenizer_sha256": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "required": [
+          "model_sha256",
+          "tokenizer_sha256",
+          "directory"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "opc.runtime/1"
+    },
+    "semantic_readiness": {
+      "enum": [
+        "required",
+        "text_only_allowed"
+      ]
+    },
+    "transport": {
+      "enum": [
+        "stdio",
+        "http",
+        "both"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "indexes",
+    "models",
+    "transport",
+    "limits",
+    "semantic_readiness",
+    "access_policy"
+  ],
+  "type": "object"
+}

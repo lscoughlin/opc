@@ -1,0 +1,230 @@
+# license: LGPL-2.1-only WITH Independent-modules-exception
+# copyright: Copyright 2026 Liam Seamus Coughlin
+version: '3'
+vars:
+  OPC_PACK: opc-pack
+  OPC_MCP: opc-mcp
+  OPC_PACK_BINARY: ''
+  OPC_MCP_BINARY: ''
+  PYTHON: python3
+  BUILD_MODE: Debug
+  MODEL_DIRECTORY: assets/models/all-MiniLM-L6-v2
+  INFERENCE_LIMIT: '2'
+tasks:
+  default:
+    desc: Available setup, check, bundle, package, and service tasks
+    cmds:
+    - task --list
+  setup:dependencies:
+    desc: Stage and check prepared local build dependencies
+    cmds:
+    - make deps
+  setup:models:
+    desc: Stage pinned model assets for the development build
+    requires:
+      vars:
+      - MODEL_SOURCE
+    env:
+      OPC_MODEL_SOURCE: '{{.MODEL_SOURCE}}'
+      OPC_PYTHON_CMD: '{{.PYTHON}}'
+    cmds:
+    - '"$OPC_PYTHON_CMD" tools/model-assets.py prepare --source "$OPC_MODEL_SOURCE"'
+  check:
+    desc: Source, contract, and build-tool checks in sequence
+    cmds:
+    - task: check:source
+    - task: check:contracts
+    - task: check:tooling
+  check:source:
+    desc: Pascal source and documentation rules
+    cmds:
+    - '"$OPC_PYTHON_CMD" tools/check-source-rules.py'
+    env:
+      OPC_PYTHON_CMD: '{{.PYTHON}}'
+  check:contracts:
+    desc: Full schema checks with the prepared Python test environment
+    cmds:
+    - make test-contracts-full PYTHON="$OPC_PYTHON_CMD"
+    env:
+      OPC_PYTHON_CMD: '{{.PYTHON}}'
+  check:tooling:
+    desc: Tests for build setup and source checks
+    cmds:
+    - make check-tooling PYTHON="$OPC_PYTHON_CMD"
+    env:
+      OPC_PYTHON_CMD: '{{.PYTHON}}'
+  test:unit:
+    desc: Native tests through the Makefile
+    cmds:
+    - make test
+    env:
+      BUILD_MODE: '{{.BUILD_MODE}}'
+  test:lazarus:
+    desc: Native tests through the Lazarus project
+    cmds:
+    - make test-lazarus
+    env:
+      BUILD_MODE: '{{.BUILD_MODE}}'
+  test:integration:
+    desc: Independent process tests with prepared native executables
+    requires:
+      vars:
+      - OPC_PACK
+      - OPC_MCP
+    env:
+      OPC_PACK_BINARY: '{{.OPC_PACK}}'
+      OPC_MCP_BINARY: '{{.OPC_MCP}}'
+      OPC_PYTHON_CMD: '{{.PYTHON}}'
+    cmds:
+    - '"$OPC_PYTHON_CMD" test/integration/test_agent_workflow.py'
+  bundle:build:
+    desc: Build a bundle with the native builder at a new output path
+    requires:
+      vars:
+      - BUILD_CONFIG
+      - BUNDLE
+    env:
+      OPC_BUILD_CONFIG: '{{.BUILD_CONFIG}}'
+      OPC_BUNDLE: '{{.BUNDLE}}'
+      OPC_PACK_CMD: '{{.OPC_PACK}}'
+    cmds:
+    - '"$OPC_PACK_CMD" build --config "$OPC_BUILD_CONFIG" --output "$OPC_BUNDLE"'
+  bundle:verify:
+    desc: Verify an immutable bundle with the native builder
+    requires:
+      vars:
+      - BUNDLE
+    env:
+      OPC_BUNDLE: '{{.BUNDLE}}'
+      OPC_PACK_CMD: '{{.OPC_PACK}}'
+    cmds:
+    - '"$OPC_PACK_CMD" verify --bundle "$OPC_BUNDLE"'
+  bundle:inspect:
+    desc: Report a verified bundle identity and its requirements
+    requires:
+      vars:
+      - BUNDLE
+    env:
+      OPC_BUNDLE: '{{.BUNDLE}}'
+      OPC_PACK_CMD: '{{.OPC_PACK}}'
+    cmds:
+    - '"$OPC_PACK_CMD" inspect --bundle "$OPC_BUNDLE"'
+  bundle:prepare:
+    desc: Build and then verify a new bundle in sequence
+    requires:
+      vars:
+      - BUILD_CONFIG
+      - BUNDLE
+    cmds:
+    - task: bundle:build
+    - task: bundle:verify
+  bundle:config:
+    desc: Write native stdio configuration to stdout after bundle verification
+    silent: true
+    requires:
+      vars:
+      - BUNDLE
+      - MODEL_DIRECTORY
+    env:
+      OPC_BUNDLE: '{{.BUNDLE}}'
+      OPC_MODEL_DIRECTORY: '{{.MODEL_DIRECTORY}}'
+      OPC_INFERENCE_LIMIT: '{{.INFERENCE_LIMIT | default "2"}}'
+      OPC_PACK_CMD: '{{.OPC_PACK}}'
+    cmds:
+    - '"$OPC_PACK_CMD" runtime-config --bundle "$OPC_BUNDLE" --model-directory "$OPC_MODEL_DIRECTORY" --inference-limit
+      "$OPC_INFERENCE_LIMIT"'
+  bundle:config-text:
+    desc: Write native stdio configuration without a model mapping to stdout
+    silent: true
+    requires:
+      vars:
+      - BUNDLE
+    env:
+      OPC_BUNDLE: '{{.BUNDLE}}'
+      OPC_PACK_CMD: '{{.OPC_PACK}}'
+    cmds:
+    - '"$OPC_PACK_CMD" runtime-config --bundle "$OPC_BUNDLE" --text-only'
+  package:builder:
+    desc: Assemble the builder release from prepared build outputs
+    requires:
+      vars:
+      - BUILD_DIR
+      - PACKAGE_DIR
+    env:
+      OPC_BUILD_DIR: '{{.BUILD_DIR}}'
+      OPC_PACKAGE_DIR: '{{.PACKAGE_DIR}}'
+      OPC_PYTHON_CMD: '{{.PYTHON}}'
+    cmds:
+    - '"$OPC_PYTHON_CMD" tools/package-artifact.py builder --build-dir "$OPC_BUILD_DIR" --output "$OPC_PACKAGE_DIR"'
+  package:runtime:
+    desc: Assemble the runtime release from prepared build outputs
+    requires:
+      vars:
+      - BUILD_DIR
+      - PACKAGE_DIR
+    env:
+      OPC_BUILD_DIR: '{{.BUILD_DIR}}'
+      OPC_PACKAGE_DIR: '{{.PACKAGE_DIR}}'
+      OPC_PYTHON_CMD: '{{.PYTHON}}'
+    cmds:
+    - '"$OPC_PYTHON_CMD" tools/package-artifact.py runtime --build-dir "$OPC_BUILD_DIR" --output "$OPC_PACKAGE_DIR"'
+  serve:stdio:
+    desc: Start the native stdio service with an existing configuration
+    silent: true
+    interactive: true
+    requires:
+      vars:
+      - RUNTIME_CONFIG
+    env:
+      OPC_RUNTIME_CONFIG: '{{.RUNTIME_CONFIG}}'
+      OPC_MCP_CMD: '{{.OPC_MCP}}'
+    cmds:
+    - '"$OPC_MCP_CMD" --config "$OPC_RUNTIME_CONFIG" --transport stdio'
+  serve:http:
+    desc: Start the native HTTP service with an existing mutual-TLS configuration
+    silent: true
+    requires:
+      vars:
+      - RUNTIME_CONFIG
+    env:
+      OPC_RUNTIME_CONFIG: '{{.RUNTIME_CONFIG}}'
+      OPC_MCP_CMD: '{{.OPC_MCP}}'
+    cmds:
+    - '"$OPC_MCP_CMD" --config "$OPC_RUNTIME_CONFIG" --transport http'
+  docs:prepare:
+    desc: Build and verify a new immutable project documentation bundle
+    env:
+      OPC_PACK: '{{.OPC_PACK}}'
+      OPC_PACK_BINARY: '{{.OPC_PACK_BINARY}}'
+      OPC_MODEL_DIRECTORY: '{{.MODEL_DIRECTORY}}'
+      OPC_INFERENCE_LIMIT: '{{.INFERENCE_LIMIT}}'
+      OPC_SQLITE_LIBRARY_PATH: '{{.OPC_SQLITE_LIBRARY_PATH | default ""}}'
+      SQLITE_LIBRARY_PATH: '{{.SQLITE_LIBRARY_PATH | default ""}}'
+      SQLITE_PREFIX: '{{.SQLITE_PREFIX | default ""}}'
+      OPC_ONNXRUNTIME_LIBRARY_PATH: '{{.OPC_ONNXRUNTIME_LIBRARY_PATH | default ""}}'
+    cmds:
+    - tools/prepare-project-docs.sh
+  docs:serve:
+    desc: Serve the prepared project documentation over stdio MCP
+    silent: true
+    interactive: true
+    env:
+      OPC_MCP: '{{.OPC_MCP}}'
+      OPC_MCP_BINARY: '{{.OPC_MCP_BINARY}}'
+      OPC_RUNTIME_CONFIG: '{{.OPC_RUNTIME_CONFIG | default ""}}'
+      OPC_SQLITE_LIBRARY_PATH: '{{.OPC_SQLITE_LIBRARY_PATH | default ""}}'
+      SQLITE_LIBRARY_PATH: '{{.SQLITE_LIBRARY_PATH | default ""}}'
+      SQLITE_PREFIX: '{{.SQLITE_PREFIX | default ""}}'
+      OPC_ONNXRUNTIME_LIBRARY_PATH: '{{.OPC_ONNXRUNTIME_LIBRARY_PATH | default ""}}'
+    cmds:
+    - tools/project-docs-mcp.sh
+  test:docs:
+    desc: Test project documentation tools as an MCP client
+    env:
+      OPC_PACK_BINARY: '{{.OPC_PACK_BINARY | default .OPC_PACK}}'
+      OPC_MCP_BINARY: '{{.OPC_MCP_BINARY | default .OPC_MCP}}'
+      OPC_MODEL_DIRECTORY: '{{.MODEL_DIRECTORY}}'
+      OPC_ONNXRUNTIME_LIBRARY_PATH: '{{.OPC_ONNXRUNTIME_LIBRARY_PATH | default ""}}'
+      OPC_PYTHON_CMD: '{{.PYTHON}}'
+    cmds:
+    - '"$OPC_PYTHON_CMD" test/integration/test_project_docs.py'

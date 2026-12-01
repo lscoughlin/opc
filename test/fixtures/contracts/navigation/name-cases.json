@@ -1,0 +1,17 @@
+{
+  "normalization":[
+    {"input":"/foo/./bar/../guide%20name.md","canonical":"foo/guide name.md"},
+    {"input":"foo/%252e%252e/file.md","canonical":"foo/%2e%2e/file.md"},
+    {"input":"/foo/bar/","canonical":"foo/bar/"},
+    {"input":"foo//bar.md","canonical":"foo/bar.md"},
+    {"input":"/","canonical":"/"}
+  ],
+  "rejected":["","//../secret","/%2f../secret","//guide.md","../../escape.md","%2e%2e/escape.md","foo\\bar.md","foo/%00bar.md","foo/%ff.md","foo/bar.md?mode=raw","bad%escape.md"],
+  "defaults":[
+    {"name":"/","available":["README.md","llm.txt"],"expected":"README.md"},
+    {"name":"/","available":["llm.txt"],"expected":"llm.txt"},
+    {"name":"/","available":[],"expected":null},
+    {"name":"/foo/bar/","available":["foo/bar/llm.txt"],"expected":"foo/bar/llm.txt"},
+    {"name":"/foo/bar/","available":["foo/bar/READM.md"],"expected":null}
+  ]
+}

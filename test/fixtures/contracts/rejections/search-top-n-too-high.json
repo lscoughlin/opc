@@ -1,0 +1,9 @@
+{
+  "arguments": {
+    "index": "manual",
+    "query": "x",
+    "top_n": 51
+  },
+  "expected_error": "invalid_arguments",
+  "tool": "search"
+}

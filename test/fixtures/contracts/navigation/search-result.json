@@ -1,0 +1,41 @@
+{
+  "index": "manual",
+  "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "effective_mode": "hybrid",
+  "hits": [
+    {
+      "index": "manual",
+      "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "chunk_id": "1e775de58b41d4940d01cdcbce6d146d889cc5b693cf14557b87e3f9985d7077",
+      "source_id": "7fa12fe74806da2aef3b50335cb1fd669a47d806a7d8dfc12986563e1b71e7b2",
+      "name": "guide.md",
+      "heading_path": [
+        "Install"
+      ],
+      "line_start": 7,
+      "line_end": 7,
+      "canonical_uri": null,
+      "text": "See [details](details.md).",
+      "truncated": false,
+      "front_matter_status": "present",
+      "front_matter": {
+        "related_docs": [
+          "details.md"
+        ]
+      },
+      "score": 0.875,
+      "score_kind": "rrf",
+      "references": [
+        {
+          "kind": "markdown_link",
+          "name": "details.md",
+          "label": "details",
+          "anchor": null,
+          "available": true,
+          "external_uri": null
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

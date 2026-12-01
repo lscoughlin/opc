@@ -1,0 +1,36 @@
+{
+  "access_policy": {
+    "allowed_identities": [],
+    "mode": "private_network"
+  },
+  "indexes": [
+    {
+      "allowed": true,
+      "bundle_directory": "knowledge/manual",
+      "description": "Fixture corpus",
+      "expected_bundle_digest": "f66ab011706420db6b071908fbf7ef1d04ab009b2fd9c75356dc9e9fa32ae17e",
+      "name": "manual"
+    }
+  ],
+  "limits": {
+    "max_detached_sse": 8,
+    "max_in_flight": 8,
+    "max_inference_in_flight": 2,
+    "max_input_json_bytes": 1048576,
+    "max_query_bytes": 8192,
+    "max_response_json_bytes": 8388608,
+    "max_sse_queue_bytes": 8388640,
+    "request_timeout_ms": 30000,
+    "shutdown_drain_timeout_ms": 5000
+  },
+  "models": [
+    {
+      "directory": "models/fixture",
+      "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tokenizer_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "schema_version": "opc.runtime/1",
+  "semantic_readiness": "required",
+  "transport": "stdio"
+}

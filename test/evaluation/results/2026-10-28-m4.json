@@ -1,0 +1,112 @@
+{
+  "schema_version": "opc.retrieval-measurements/1",
+  "measured_at": "2026-10-28",
+  "host": {
+    "model": "Mac16,13",
+    "chip": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "os": "macOS 27.0.1",
+    "architecture": "aarch64-darwin",
+    "compiler": "Free Pascal Compiler version 3.2.4-rc2",
+    "compiler_date": "2026/08/26"
+  },
+  "model_profile": "all-MiniLM-L6-v2 quantized, 384 dimensions",
+  "corpus": {
+    "documents": 3,
+    "chunks": 4,
+    "passages": 14,
+    "long_document_bytes": 9960,
+    "exact_digest": "ac7fc7eafd28c5827a084fcb53cd163264bfb8ce55f8d35b2efea8ede81ceb0f",
+    "hnsw_digest": "2dc80cb83157b9d176b500082304af43e3736b8065189dc72b3e40a9b47ee546",
+    "exact_bundle_bytes_including_manifest": 205201,
+    "hnsw_bundle_bytes_including_manifest": 229211,
+    "hnsw_graph_bytes": 23632
+  },
+  "build": {
+    "exact_seconds": 1.68,
+    "hnsw_seconds": 1.50,
+    "exact_output": "/private/tmp/opc-eval-final-exact",
+    "hnsw_output": "/private/tmp/opc-eval-final-hnsw",
+    "exact_log": "/tmp/opc-eval-final-exact.log",
+    "hnsw_log": "/tmp/opc-eval-final-hnsw.log"
+  },
+  "verify_median_ms_of_5": {
+    "exact": 8.56,
+    "hnsw": 9.29
+  },
+  "verify_samples_ms": {
+    "exact": [70.47, 8.89, 8.32, 8.56, 8.50],
+    "hnsw": [9.49, 9.00, 9.29, 9.30, 9.12]
+  },
+  "startup_median_ms_of_5": {
+    "exact_text_only": 8.91,
+    "hnsw_text_only": 13.44,
+    "exact_with_model": 482.00,
+    "hnsw_with_model": 474.05
+  },
+  "startup_samples_ms": {
+    "exact_text_only": [12.27, 8.89, 9.08, 8.91, 8.80],
+    "hnsw_text_only": [17.55, 14.64, 13.44, 13.27, 12.99],
+    "exact_with_model": [398.28, 421.05, 482.00, 504.98, 509.87],
+    "hnsw_with_model": [521.66, 474.05, 483.56, 466.28, 470.17]
+  },
+  "warm_p95_ms_ranges_with_inference_limit_4": {
+    "text": [0.070, 0.633],
+    "vector": [91.434, 133.935],
+    "hybrid": [82.603, 142.903],
+    "root_navigation": 0.070
+  },
+  "document_operations_with_inference_limit_4": {
+    "root_document_10_total_ms": 1.067,
+    "frontmatter_10_total_ms": 0.415,
+    "frontmatter_test_reads_body": false
+  },
+  "concurrency": {
+    "workers": 4,
+    "rounds": 10,
+    "requests": 40,
+    "inference_limit_2": {
+      "successes": 20,
+      "rejections": 20,
+      "rejection_code": "semantic inference capacity is full",
+      "accepted_request_p95_ms": 145.479,
+      "last_round_wall_ms": 213.489,
+      "output": "/private/tmp/opc-evaluation/limit2-final.jsonl"
+    },
+    "inference_limit_4": {
+      "successes": 40,
+      "rejections": 0,
+      "request_p95_ms": 295.329,
+      "last_round_wall_ms": 320.038,
+      "output": "/private/tmp/opc-evaluation/limit4-final.jsonl"
+    }
+  },
+  "peak_rss_bytes": {
+    "inference_limit_2": 162119680,
+    "inference_limit_4": 182386688,
+    "measurement": "Darwin resource.getrusage RUSAGE_CHILDREN.ru_maxrss"
+  },
+  "quality": {
+    "query_modes": 13,
+    "ann_passage_recall_at_10_all_equal_exact": true,
+    "ann_passage_recall_at_10_min": 1.0,
+    "ann_passage_recall_at_10_max": 1.0,
+    "semantic_case_text_recall_at_10": 0.0,
+    "semantic_case_vector_recall_at_10": 1.0,
+    "semantic_case_hybrid_recall_at_10": 1.0,
+    "semantic_case_hybrid_ndcg_at_10": 1.0,
+    "lexical_case_text_ndcg_at_10": 1.0,
+    "lexical_case_hybrid_ndcg_at_10": 1.0,
+    "output": "/tmp/opc-eval-quality-final.jsonl",
+    "timing_log": "/tmp/opc-eval-quality-final-time.log"
+  },
+  "not_measured": [
+    "10000 passage corpus",
+    "100000 passage corpus",
+    "larger stress corpus",
+    "2 GiB memory target at 100000 passages",
+    "passage window and overlap alternatives",
+    "concurrent memory at target corpus sizes"
+  ]
+}
