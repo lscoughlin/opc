@@ -25,10 +25,14 @@ flags are in `deps.lock`. Tracked file manifests are in
 `build/dependencies/notices/`. The staged source trees are local cache data
 under `third_party/`. The ordinary build targets do not fetch files.
 
-The pinned Pascal source trees are http2server 0.26.0 at commit
-`289b74b8f13f6c543c0d2fd38bf35013e95c98c9` and mORMot2 at revision
+The pinned Pascal source trees are http2components 0.34.1 at commit
+`a6c8db79c5b5811ca9362575b9a9a11e97c0d35e` and mORMot2 at revision
 `b2b195da1e0580058672a88620ef71bb47283eb1`. Their source tree manifests
-match the tracked digests.
+match the tracked digests. The build uses the common, server, and OpenSSL
+provider units of http2components. Two unit tests write temporary
+certificates with the `openssl` command and load the OpenSSL libraries.
+`OPENSSL_LIBPATH` names the library directory when the system loader path
+does not contain it.
 
 The cmark source subset is version 0.31.2 at commit
 `eec0eeba6d31189fd828314576494566d539b1e3`. The ONNX Runtime headers are
@@ -81,7 +85,7 @@ builds its C API library from the staged release sources.
 | `make deps-check` | The command checks source manifests, license notices, host libraries, tool versions, and native probes. |
 | `make deps` | The command stages supplied local source trees, checks them, and builds the native probes. It does not access the network. |
 
-`make deps` accepts local source paths through `HTTP2SERVER_SOURCE`,
+`make deps` accepts local source paths through `HTTP2COMPONENTS_SOURCE`,
 `MORMOT2_SOURCE`, `ONNXRUNTIME_PREFIX`, `USEARCH_PREFIX`, `CMARK_SOURCE`, and
 `UTF8PROC_SOURCE`, and `NODEPUSHER_SOURCE`.
 Each supplied tree must match its tracked manifest before the staged cache
@@ -145,9 +149,9 @@ coordination. Compilation remains in the Makefile.
 
 ## NodePusher
 
-The builder uses [NodePusher 0.2.0](https://github.com/lscoughlin/NodePusher/releases/tag/v0.2.0)
-at commit `ce0882812cc1fa74e80505493432c78f895a5b21`. This was the latest
-published release checked on 2026-10-28. The release source tree is pinned
+The builder uses [NodePusher 0.3.0](https://github.com/lscoughlin/NodePusher/releases/tag/v0.3.0)
+at commit `2fcaab7db286fa4f959b062329c44abfe7e52282`. This was the latest
+published release checked on 2026-12-01. The release source tree is pinned
 in `deps.lock` and `build/dependencies/nodepusher.tree.json`. Its Apache-2.0
 notice is in `build/dependencies/notices/NodePusher-LICENSE`.
 

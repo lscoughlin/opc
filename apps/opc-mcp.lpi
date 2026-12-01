@@ -18,7 +18,7 @@
           </Target>
           <SearchPaths>
             <UnitOutputDirectory Value="../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
-            <OtherUnitFiles Value="../src/core;../src/store;../src/text;../src/vector;../src/mcp;../src/embed;../src/transport;../third_party/http2server/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/runtime;../src/retrieval" />
+            <OtherUnitFiles Value="../src/core;../src/store;../src/text;../src/vector;../src/mcp;../src/embed;../src/transport;../third_party/http2components/common/src;../third_party/http2components/server/src;../third_party/http2components/tls/openssl/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/runtime;../src/retrieval" />
             <Libraries Value="../out/utf8proc-build/prefix/lib;../out/native-probes;../out/native-bridges" />
           </SearchPaths>
           <Parsing>
@@ -67,7 +67,7 @@
     </Target>
     <SearchPaths>
       <UnitOutputDirectory Value="../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
-      <OtherUnitFiles Value="../src/core;../src/store;../src/text;../src/vector;../src/mcp;../src/embed;../src/transport;../third_party/http2server/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/runtime;../src/retrieval" />
+      <OtherUnitFiles Value="../src/core;../src/store;../src/text;../src/vector;../src/mcp;../src/embed;../src/transport;../third_party/http2components/common/src;../third_party/http2components/server/src;../third_party/http2components/tls/openssl/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/runtime;../src/retrieval" />
       <Libraries Value="../out/utf8proc-build/prefix/lib;../out/native-probes;../out/native-bridges" />
     </SearchPaths>
     <Parsing>

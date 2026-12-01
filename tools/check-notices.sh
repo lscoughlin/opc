@@ -3,7 +3,7 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 for notice in \
   build/dependencies/notices/NodePusher-LICENSE \
-  build/dependencies/notices/http2server-LICENSE \
+  build/dependencies/notices/http2components-LICENSE \
   build/dependencies/notices/mORMot2-LICENCE.md \
   build/dependencies/notices/openssl-LICENSE.txt \
   build/dependencies/notices/sqlite-blessing.txt \

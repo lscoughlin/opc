@@ -29,7 +29,7 @@ type
     procedure RuntimeSameOriginPolicyMatchesRequestOrigin;
   end;
 implementation
-uses Classes, SysUtils, fpjson, Http2Server, Http2Server.Duplex,
+uses Classes, SysUtils, fpjson, Tls.TestFiles, Http2.Common.Tls.Types, Http2.Server, Http2.Server.Duplex,
   Opc.Core.Interfaces, Opc.Core.Json, Opc.Mcp.Dispatcher, Opc.Transport.Http,
   Http.Mock, Mcp.FakeServices, Opc.Transport.Http.Server;
 const FixturePath='test/fixtures/contracts/protocol/2025-11-25.json';
@@ -283,24 +283,25 @@ end;
 procedure THttpHandlerTests.HttpFactorySetsTlsAndMtls;
 var S: TMcpFixtureServices; Search: IRetrievalService; Docs: IDocumentService;
   H: IOpcHttpHandler; Transport: THttpTransportOptions; Listener: THttpListenerOptions;
-  Factory: THttp2ServerFactory; Server: IHttp2Server;
+  Factory: THttp2ServerFactory; Server: IHttp2Server; Base: string;
 begin
   S:=TMcpFixtureServices.Create(FixturePath); Search:=S; Docs:=S;
   Transport:=THttpTransportOptions.Defaults; Transport.MaximumDetached:=0;
   Listener:=THttpListenerOptions.Defaults; Listener.UseTls:=True;
-  Listener.Tls:=Listener.Tls.WithCertificateFile('/dev/null')
-    .WithKeyFile('/dev/null')
-    .WithClientCertMode(ccmRequired).WithClientCaFile('/dev/null');
+  Base:=GetTempFileName('', 'opc-tls');
+  Listener.CertificateFile:=Base+'.crt'; Listener.KeyFile:=Base+'.key';
+  Listener.ClientCaFile:=Listener.CertificateFile; Listener.RequireClientCertificate:=True;
+  WriteTestIdentity(Listener.CertificateFile, Listener.KeyFile);
   H:=CreateHttpHandler(TMcpDispatcher.Create(Search,Docs),TMockPolicy.Create('alice'),Transport);
   Factory:=HttpServerFactory(H,Transport,Listener);
   AssertEquals('valid TLS factory has no problems','',Factory.ProblemText);
   AssertFalse('TLS listener rejects cleartext',Factory.ClearTextAllowed);
-  AssertEquals('factory maps server certificate','/dev/null',Factory.Tls.CertificateFile);
-  AssertEquals('factory maps private key','/dev/null',Factory.Tls.KeyFile);
-  AssertEquals('factory maps required client certificates',Ord(ccmRequired),Ord(Factory.Tls.ClientCertMode));
-  AssertEquals('factory maps client trust anchors','/dev/null',Factory.Tls.ClientCaFile);
+  AssertTrue('factory has a TLS context',Factory.TlsContext<>nil);
+  AssertTrue('factory maps required client certificates',Factory.TlsContext.Info.RequiresClientCertificate);
+  AssertEquals('factory disables subject-string principal',Ord(ccpNone),Ord(Factory.ClientCertPrincipal));
   Server:=Factory.Build;
   AssertNotNull('TLS factory builds without starting a listener',Server);
+  DeleteFile(Listener.CertificateFile); DeleteFile(Listener.KeyFile);
   Server:=nil; H.Stop; H:=nil; Search:=nil; Docs:=nil;
 end;
 

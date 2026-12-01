@@ -18,7 +18,7 @@
           </Target>
           <SearchPaths>
             <UnitOutputDirectory Value="../../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
-            <OtherUnitFiles Value="../../src/core;../../src/mcp;../../src/transport;../../test/mcp;../../third_party/http2server/src;../../third_party/mORMot2/src/core;../../third_party/mORMot2/src/lib;../../third_party/mORMot2/src/net;../../third_party/mORMot2/src/crypt" />
+            <OtherUnitFiles Value="../../src/core;../../src/mcp;../../src/transport;../../test/mcp;../../third_party/http2components/common/src;../../third_party/http2components/server/src;../../third_party/http2components/tls/openssl/src;../../third_party/mORMot2/src/core;../../third_party/mORMot2/src/lib;../../third_party/mORMot2/src/net;../../third_party/mORMot2/src/crypt" />
             <Libraries Value="" />
           </SearchPaths>
           <Parsing>
@@ -67,7 +67,7 @@
     </Target>
     <SearchPaths>
       <UnitOutputDirectory Value="../../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
-      <OtherUnitFiles Value="../../src/core;../../src/mcp;../../src/transport;../../test/mcp;../../third_party/http2server/src;../../third_party/mORMot2/src/core;../../third_party/mORMot2/src/lib;../../third_party/mORMot2/src/net;../../third_party/mORMot2/src/crypt" />
+      <OtherUnitFiles Value="../../src/core;../../src/mcp;../../src/transport;../../test/mcp;../../third_party/http2components/common/src;../../third_party/http2components/server/src;../../third_party/http2components/tls/openssl/src;../../third_party/mORMot2/src/core;../../third_party/mORMot2/src/lib;../../third_party/mORMot2/src/net;../../third_party/mORMot2/src/crypt" />
       <Libraries Value="" />
     </SearchPaths>
     <Parsing>

@@ -19,7 +19,7 @@ else
 $(error BUILD_MODE must be Debug or Release)
 endif
 COMPILER_CONFIG := @build/common.cfg @build/$(MODE_CONFIG)
-HTTP_UNIT_PATHS := -Fu"third_party/http2server/src" -Fu"third_party/mORMot2/src/core" -Fu"third_party/mORMot2/src/lib" -Fu"third_party/mORMot2/src/net" -Fu"third_party/mORMot2/src/crypt"
+HTTP_UNIT_PATHS := -Fu"third_party/http2components/common/src" -Fu"third_party/http2components/server/src" -Fu"third_party/http2components/tls/openssl/src" -Fu"third_party/mORMot2/src/core" -Fu"third_party/mORMot2/src/lib" -Fu"third_party/mORMot2/src/net" -Fu"third_party/mORMot2/src/crypt"
 TRANSPORT_UNITS := $(wildcard src/transport/*.pas)
 TRANSPORT_TEST_UNITS := $(wildcard test/transport/*.pas)
 INGEST_UNITS := $(wildcard src/ingest/*.pas)

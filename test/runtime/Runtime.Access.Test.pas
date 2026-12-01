@@ -31,7 +31,7 @@ type
 implementation
 
 uses
-  Classes, SysUtils, Http2Server, Http2Server.ClientCert, Http.Mock,
+  Classes, SysUtils, Http2.Server, Http2.Server.ClientCert, Http.Mock, Tls.TestFiles, Http2.Common.Tls.Types,
   Opc.Core.Cancellation, Opc.Core.Errors, Opc.Core.Interfaces, Opc.Core.Types,
   Opc.Runtime.Access, Opc.Runtime.Config, Opc.Runtime.Lifecycle,
   Opc.Runtime.HttpConfig, Opc.Runtime.Health, Opc.Transport.Http, Opc.Transport.Http.Server;
@@ -296,9 +296,8 @@ var
 begin
   C := MakeConfig('runtime-http-mtls-v1.json');
   ForceDirectories('/tmp/opc-access-test/tls');
-  Touch('/tmp/opc-access-test/tls/server.crt');
-  Touch('/tmp/opc-access-test/tls/server.key');
-  Touch('/tmp/opc-access-test/tls/clients.pem');
+  WriteTestIdentity('/tmp/opc-access-test/tls/server.crt', '/tmp/opc-access-test/tls/server.key');
+  WriteTestIdentity('/tmp/opc-access-test/tls/clients.pem', '/tmp/opc-access-test/tls/clients.key');
   Transport := RuntimeHttpTransportOptions(C);
   Listener := RuntimeHttpListenerOptions(C);
   AssertEquals('transport body bytes', 1048576, Transport.MaximumBodyBytes);
@@ -307,17 +306,16 @@ begin
   AssertEquals('transport queue bytes', 8388640, Transport.MaximumSseQueueBytes);
   AssertFalse('allow-list origin policy is not same-origin', Transport.SameOriginAllowed);
   AssertTrue('listener enables TLS', Listener.UseTls);
-  AssertEquals('listener client CA path', '/tmp/opc-access-test/tls/clients.pem', Listener.Tls.ClientCaFile);
-  AssertTrue('listener requires a client certificate', Listener.Tls.ClientCertMode = ccmRequired);
-  AssertTrue('listener does not use a subject-string principal', Listener.Tls.ClientCertPrincipal = ccpNone);
+  AssertEquals('listener client CA path', '/tmp/opc-access-test/tls/clients.pem', Listener.ClientCaFile);
+  AssertTrue('listener requires a client certificate', Listener.RequireClientCertificate);
   Handler := TNoopHttpHandler.Create;
   Factory := RuntimeHttpServerFactory(Handler, C);
   if not Factory.Validate(Problems) then
     raise Exception.Create('runtime factory validation failed: ' + Factory.ProblemText);
   AssertFalse('runtime TLS factory rejects cleartext', Factory.ClearTextAllowed);
   AssertTrue('runtime factory keeps HTTP/1.1 fallback', Factory.Http11Fallback);
-  AssertTrue('runtime factory requires a client certificate', Factory.Tls.ClientCertMode = ccmRequired);
-  AssertTrue('runtime factory disables subject-string principal', Factory.Tls.ClientCertPrincipal = ccpNone);
+  AssertTrue('runtime factory requires a client certificate', Factory.TlsContext.Info.RequiresClientCertificate);
+  AssertTrue('runtime factory disables subject-string principal', Factory.ClientCertPrincipal = ccpNone);
 end;
 
 procedure TRuntimeAccessTests.TestHttpFactoryRejectsUnenforceableModes;

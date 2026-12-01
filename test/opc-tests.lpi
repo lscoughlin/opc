@@ -18,7 +18,7 @@
           </Target>
           <SearchPaths>
             <UnitOutputDirectory Value="../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
-            <OtherUnitFiles Value="../third_party/nodepusher/src;../src/core;../test/core;../src/store;../test/store;../src/text;../test/text;../src/vector;../test/vector;../src/embed;../test/embed;../src/mcp;../test/mcp;../src/transport;../test/transport;../src/ingest;../test/ingest;../third_party/http2server/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/pack;../test/bundle;../test/pack;../src/runtime;../test/runtime;../src/retrieval;../test/retrieval" />
+            <OtherUnitFiles Value="../third_party/nodepusher/src;../src/core;../test/core;../src/store;../test/store;../src/text;../test/text;../src/vector;../test/vector;../src/embed;../test/embed;../src/mcp;../test/mcp;../src/transport;../test/transport;../src/ingest;../test/ingest;../third_party/http2components/common/src;../third_party/http2components/server/src;../third_party/http2components/tls/openssl/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/pack;../test/bundle;../test/pack;../src/runtime;../test/runtime;../src/retrieval;../test/retrieval" />
             <Libraries Value="../out/utf8proc-build/prefix/lib;../out/native-probes;../out/native-bridges;../out/cmark-build/prefix/lib" />
           </SearchPaths>
           <Parsing>
@@ -71,7 +71,7 @@
     </Target>
     <SearchPaths>
       <UnitOutputDirectory Value="../out/lazarus/$(TargetCPU)-$(TargetOS)/$(BuildMode)/units" />
-      <OtherUnitFiles Value="../third_party/nodepusher/src;../src/core;../test/core;../src/store;../test/store;../src/text;../test/text;../src/vector;../test/vector;../src/embed;../test/embed;../src/mcp;../test/mcp;../src/transport;../test/transport;../src/ingest;../test/ingest;../third_party/http2server/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/pack;../test/bundle;../test/pack;../src/runtime;../test/runtime;../src/retrieval;../test/retrieval" />
+      <OtherUnitFiles Value="../third_party/nodepusher/src;../src/core;../test/core;../src/store;../test/store;../src/text;../test/text;../src/vector;../test/vector;../src/embed;../test/embed;../src/mcp;../test/mcp;../src/transport;../test/transport;../src/ingest;../test/ingest;../third_party/http2components/common/src;../third_party/http2components/server/src;../third_party/http2components/tls/openssl/src;../third_party/mORMot2/src/core;../third_party/mORMot2/src/lib;../third_party/mORMot2/src/net;../third_party/mORMot2/src/crypt;../src/bundle;../src/pack;../test/bundle;../test/pack;../src/runtime;../test/runtime;../src/retrieval;../test/retrieval" />
       <Libraries Value="../out/utf8proc-build/prefix/lib;../out/native-probes;../out/native-bridges;../out/cmark-build/prefix/lib" />
     </SearchPaths>
     <Parsing>

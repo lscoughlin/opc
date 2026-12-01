@@ -10,26 +10,37 @@ notes:
 unit Opc.Transport.Http.Server;
 {$mode delphi}{$H+}{$modeswitch advancedrecords}
 interface
-uses Http2Server, Opc.Transport.Http;
+uses Http2.Server, Opc.Transport.Http;
 type
   THttpListenerOptions = record
     BindAddress: string;
     Port, HandlerThreads, MaximumHeaderBytes, ShutdownDrainMilliseconds: Integer;
-    UseTls: Boolean;
-    Tls: TTlsServerOptions;
+    UseTls, RequireClientCertificate: Boolean;
+    CertificateFile, KeyFile, ClientCaFile: string;
     class function Defaults: THttpListenerOptions; static;
   end;
 function HttpServerFactory(const Handler: IOpcHttpHandler;
   const Transport: THttpTransportOptions; const Listener: THttpListenerOptions;
   const AccessLog: IAccessLogWriter = nil): THttp2ServerFactory;
 implementation
-uses SysUtils;
+uses SysUtils, Http2.Common.Tls.Types, Http2.Common.Tls.Policy,
+  Http2.OpenSSL.Factory, Http2.OpenSSL.Identity;
 class function THttpListenerOptions.Defaults: THttpListenerOptions;
 begin
   Result := Default(THttpListenerOptions); Result.BindAddress := '127.0.0.1';
   Result.Port := 8080; Result.HandlerThreads := 8;
   Result.MaximumHeaderBytes := 16384; Result.ShutdownDrainMilliseconds := 5000;
-  Result.Tls := TTlsServerOptions.Create;
+end;
+function ServerTlsPolicy(const Listener: THttpListenerOptions): TTlsServerPolicy;
+begin
+  if (Listener.CertificateFile='') or (Listener.KeyFile='') or
+    (Listener.RequireClientCertificate and (Listener.ClientCaFile='')) then
+    raise EArgumentException.Create('Invalid HTTP TLS settings');
+  Result := TTlsServerPolicy.SecureDefault.WithServerIdentity(
+    TOpenSSLIdentity.FromPemFiles(Listener.CertificateFile, Listener.KeyFile));
+  if Listener.RequireClientCertificate then
+    Result := Result.WithTrustAnchors([Listener.ClientCaFile])
+      .WithClientAuth(tlsAuthRequire);
 end;
 function HttpServerFactory(const Handler: IOpcHttpHandler;
   const Transport: THttpTransportOptions; const Listener: THttpListenerOptions;
@@ -61,7 +72,11 @@ begin
     .WithQueue(Queue).WithIdleTimeout(Transport.RequestTimeoutMilliseconds)
     .WithHeaderTimeout(10000).WithGracefulStopTimeout(Listener.ShutdownDrainMilliseconds)
     .WithAccessLogWriter(AccessLog).WithHandler(Handler);
-  if Listener.UseTls then Result := Result.WithTls(Listener.Tls).WithClearTextAllowed(False)
+  if Listener.UseTls then
+    Result := Result.WithTlsContext(TOpenSSLTlsContextFactory.Create
+        .WithServerPolicy(ServerTlsPolicy(Listener))
+        .WithHandshakeTimeoutMs(10000).Build)
+      .WithClientCertPrincipal(ccpNone).WithClearTextAllowed(False)
   else Result := Result.WithClearTextAllowed(True);
 end;
 end.

@@ -11,7 +11,7 @@ notes:
 unit Opc.Transport.Http.Response;
 {$mode delphi}{$H+}{$interfaces com}
 interface
-uses SysUtils, Http2Server;
+uses SysUtils, Http2.Server;
 type
   THttpResponseGuard = class(TInterfacedObject, IServerResponse)
   private

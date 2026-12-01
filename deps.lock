@@ -12,7 +12,7 @@ compiler:
   build_date: 2026-08-26
   host: aarch64-darwin
   source: https://www.freepascal.org/download.html
-  evidence: local fpc -i output; http2server v0.26.0 toolchain.md
+  evidence: local fpc -i output
 lazarus:
   version: 4.0
   source: https://www.lazarus-ide.org/
@@ -34,15 +34,16 @@ embedding_model:
   license: Apache-2.0
   notice: build/dependencies/notices/model-Apache-2.0.txt
 http:
-  name: http2server
-  version: 0.26.0
-  revision: 289b74b8f13f6c543c0d2fd38bf35013e95c98c9
-  source: https://github.com/lscoughlin/http2server.git
-  tree_manifest: build/dependencies/http2server.tree.json
-  tree_manifest_sha256: 3cba9a97238bd62e90afb2edaba04f3a52b2d144b9cbc7e65f8d0f99f9f8f591
-  status: source tree prepared from local git object database and content-checked
-  license: LGPL-2.1-only WITH Independent-modules-exception
-  notice: build/dependencies/notices/http2server-LICENSE
+  name: http2components
+  version: 0.34.1
+  revision: a6c8db79c5b5811ca9362575b9a9a11e97c0d35e
+  source: https://github.com/lscoughlin/http2components.git
+  release: https://github.com/lscoughlin/http2components/releases/tag/v0.34.1
+  tree_manifest: build/dependencies/http2components.tree.json
+  tree_manifest_sha256: 8b5a5a679e9629e9e4f93ffba01b84e9782d2cff4251d436682f5a2da3881bd2
+  status: release commit exported from the local git object database
+  license: Apache-2.0 OR (LGPL-2.1-only WITH Independent-modules-exception)
+  notice: build/dependencies/notices/http2components-LICENSE
 http_transitive:
   name: mORMot2
   revision: b2b195da1e0580058672a88620ef71bb47283eb1
@@ -178,13 +179,13 @@ native:
 
 nodepusher:
   name: NodePusher
-  version: 0.2.0
-  revision: ce0882812cc1fa74e80505493432c78f895a5b21
+  version: 0.3.0
+  revision: 2fcaab7db286fa4f959b062329c44abfe7e52282
   source: https://github.com/lscoughlin/NodePusher.git
-  release: https://github.com/lscoughlin/NodePusher/releases/tag/v0.2.0
-  release_checked: 2026-10-28
+  release: https://github.com/lscoughlin/NodePusher/releases/tag/v0.3.0
+  release_checked: 2026-12-01
   tree_manifest: build/dependencies/nodepusher.tree.json
-  tree_manifest_sha256: d6d878d054a7cc2825c12c0b29d25fce04d5da7d2554a172bf092f2b5873292c
+  tree_manifest_sha256: a156375244451d15b372e48cbfa0f9bc80dc81336a308f91f500280eb83eddd9
   status: release commit exported from the local git object database
   license: Apache-2.0
   notice: build/dependencies/notices/NodePusher-LICENSE

@@ -16,7 +16,7 @@ unit Opc.Runtime.Access;
 interface
 
 uses
-  Http2Server, Opc.Core.Interfaces, Opc.Runtime.Config,
+  Http2.Server, Opc.Core.Interfaces, Opc.Runtime.Config,
   Opc.Runtime.Lifecycle, Opc.Transport.Http;
 
 type

@@ -10,7 +10,7 @@ notes:
 unit Http.Mock;
 {$mode delphi}{$H+}{$interfaces com}
 interface
-uses SysUtils, Http2Server, Http2Server.Duplex, Opc.Core.Interfaces, Opc.Core.Types,
+uses Classes, SysUtils, streamex, Http2.Server, Http2.Server.Duplex, Opc.Core.Interfaces, Opc.Core.Types,
   Opc.Transport.Http;
 type
   TMockRequest = class(TInterfacedObject, IServerRequest)
@@ -23,7 +23,8 @@ type
     function Method: string; function Scheme: string; function Authority: string;
     function Path: string; function Headers: THeaderBlock;
     function Read(var ABuffer; const ACount: Integer): Integer;
-    function ReadChunk(out AChunk: TBytes): Boolean; function BodyIsComplete: Boolean;
+    function ReadChunk(const ABuffer: TStream): Boolean; function BodyIsComplete: Boolean;
+    function GetStream: TStream; function GetStreamReader: TStreamReader;
     function IsCancelled: Boolean; function StreamId: LongWord;
     function GetPrincipal: string; procedure SetPrincipal(const AValue: string);
     function GetClientCertificate: IClientCertificate;
@@ -63,7 +64,6 @@ type
     function Authorize(const Request: IServerRequest): IAuthorizationContext;
   end;
 implementation
-uses Classes;
 constructor TMockRequest.Create(const AMethod, APath: string; const AHeaders: THeaderBlock;
   const ABody: UTF8String; const AReadDelayMilliseconds: Cardinal);
 begin inherited Create; FMethod:=AMethod; FPath:=APath; HeadersValue:=AHeaders; FBody:=ABody;
@@ -75,13 +75,16 @@ function TMockRequest.Path: string; begin Result:=FPath; end;
 function TMockRequest.Headers: THeaderBlock; begin Result:=HeadersValue; end;
 function TMockRequest.Read(var ABuffer; const ACount: Integer): Integer;
 begin Result:=0; end;
-function TMockRequest.ReadChunk(out AChunk: TBytes): Boolean;
-var N: SizeInt;
+function TMockRequest.ReadChunk(const ABuffer: TStream): Boolean;
 begin
-  if FRead then begin AChunk:=nil; Exit(False); end;
-  FRead:=True; if FReadDelayMilliseconds>0 then Sleep(FReadDelayMilliseconds); N:=Length(FBody); SetLength(AChunk,N);
-  if N>0 then Move(FBody[1],AChunk[0],N); Result:=True;
+  if FRead then Exit(False);
+  FRead:=True; if FReadDelayMilliseconds>0 then Sleep(FReadDelayMilliseconds);
+  Result:=Length(FBody)>0; if Result then ABuffer.WriteBuffer(FBody[1],Length(FBody));
 end;
+function TMockRequest.GetStream: TStream;
+begin raise ENotSupportedException.Create('The mock request has no body stream'); end;
+function TMockRequest.GetStreamReader: TStreamReader;
+begin raise ENotSupportedException.Create('The mock request has no body stream'); end;
 function TMockRequest.BodyIsComplete: Boolean; begin Result:=FRead; end;
 function TMockRequest.IsCancelled: Boolean; begin Result:=Cancelled; end;
 function TMockRequest.StreamId: LongWord; begin Result:=1; end;

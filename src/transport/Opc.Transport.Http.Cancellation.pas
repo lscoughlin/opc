@@ -10,7 +10,7 @@ notes:
 unit Opc.Transport.Http.Cancellation;
 {$mode delphi}{$H+}{$interfaces com}
 interface
-uses Http2Server, Opc.Core.Cancellation;
+uses Http2.Server, Opc.Core.Cancellation;
 type
   THttpCancellation = class(TInterfacedObject, IOpcCancellationToken)
   private

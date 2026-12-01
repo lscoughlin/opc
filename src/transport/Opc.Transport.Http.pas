@@ -4,14 +4,14 @@ license: LGPL-2.1-only WITH Independent-modules-exception
 copyright: Copyright 2026 Liam Seamus Coughlin
 keywords: http_transport
 notes:
-  - the adapter uses only the public Http2Server facade
+  - the adapter uses only the public Http2.Server facade
   - detached workers retain the handler, dispatcher, and session lease
 ---
 }
 unit Opc.Transport.Http;
 {$mode delphi}{$H+}{$interfaces com}{$modeswitch advancedrecords}
 interface
-uses Classes, SysUtils, SyncObjs, Http2Server, Opc.Core.Interfaces,
+uses Classes, SysUtils, SyncObjs, Http2.Server, Http2.Common.Body, Opc.Core.Interfaces,
   Opc.Core.Cancellation, Opc.Mcp.Dispatcher, Opc.Transport.Http.Sessions;
 type
   IHttpRequestPolicy = interface
@@ -197,7 +197,7 @@ begin
   raise EHttpMcpError.Create(403,-32001,'Origin is not allowed');
 end;
 function THttpHandler.ReadBody(const Request: IServerRequest; const Token: IOpcCancellationToken): UTF8String;
-var Chunk: TBytes; N: SizeInt; More: Boolean; LengthText: UTF8String; Declared: Int64;
+var Chunk: TChunkBuffer; N: SizeInt; More: Boolean; LengthText: UTF8String; Declared: Int64;
 begin
   Result := ''; LengthText := HttpHeader(Request.Headers,'content-length');
   if LengthText<>'' then begin
@@ -205,15 +205,20 @@ begin
       raise EHttpMcpError.Create(400,-32600,'Invalid Content-Length');
     if Declared>FOptions.MaximumBodyBytes then raise EHttpMcpError.Create(413,-32600,'Request body exceeds the byte limit');
   end;
-  repeat
-    Token.ThrowIfCancelled; More := Request.ReadChunk(Chunk);
-    if Length(Chunk)>FOptions.MaximumBodyBytes-Length(Result) then
-      raise EHttpMcpError.Create(413,-32600,'Request body exceeds the byte limit');
-    N := Length(Result); SetLength(Result,N+Length(Chunk));
-    if Length(Chunk)>0 then Move(Chunk[0],Result[N+1],Length(Chunk));
-    if not More then Break;
-    if Length(Chunk)=0 then Sleep(2);
-  until False;
+  Chunk := TChunkBuffer.Create;
+  try
+    repeat
+      Token.ThrowIfCancelled; Chunk.Reset; More := Request.ReadChunk(Chunk);
+      if Chunk.Size>FOptions.MaximumBodyBytes-Length(Result) then
+        raise EHttpMcpError.Create(413,-32600,'Request body exceeds the byte limit');
+      N := Length(Result); SetLength(Result,N+Chunk.Size);
+      if Chunk.Size>0 then Move(Chunk.Memory^,Result[N+1],Chunk.Size);
+      if not More then Break;
+      if Chunk.Size=0 then Sleep(2);
+    until False;
+  finally
+    Chunk.Free;
+  end;
   if (LengthText<>'') and (Declared<>Length(Result)) then
     raise EHttpMcpError.Create(400,-32600,'Content-Length differs from the body size');
 end;

@@ -77,7 +77,7 @@ case "$mode" in
     "$root/tools/check-toolchain.sh" all || exit 1
     missing=0
     verify_tree nodepusher nodepusher "$root/third_party/nodepusher" || missing=1
-    verify_tree http http2server "$root/third_party/http2server" || missing=1
+    verify_tree http http2components "$root/third_party/http2components" || missing=1
     verify_tree http_transitive mORMot2 "$root/third_party/mORMot2" || missing=1
     verify_tree native/onnxruntime onnxruntime "$root/third_party/onnxruntime" || missing=1
     verify_tree native/usearch usearch "$root/third_party/usearch" || missing=1
@@ -96,7 +96,7 @@ case "$mode" in
   prepare)
     "$root/tools/check-notices.sh" || exit 2
     stage_tree nodepusher nodepusher "${NODEPUSHER_SOURCE:-}" || exit 2
-    stage_tree http http2server "${HTTP2SERVER_SOURCE:-}" || exit 2
+    stage_tree http http2components "${HTTP2COMPONENTS_SOURCE:-}" || exit 2
     stage_tree http_transitive mORMot2 "${MORMOT2_SOURCE:-}" || exit 2
     stage_tree native/onnxruntime onnxruntime "${ONNXRUNTIME_PREFIX:-}" || exit 2
     stage_tree native/usearch usearch "${USEARCH_PREFIX:-}" || exit 2

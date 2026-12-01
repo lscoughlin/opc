@@ -15,7 +15,7 @@ unit Opc.Runtime.HttpConfig;
 interface
 
 uses
-  Http2Server, Opc.Runtime.Config, Opc.Transport.Http,
+  Http2.Server, Opc.Runtime.Config, Opc.Transport.Http,
   Opc.Transport.Http.Server;
 
 function RuntimeHttpTransportOptions(const AConfig: TRuntimeConfig): THttpTransportOptions;
@@ -66,12 +66,10 @@ begin
   Result.MaximumHeaderBytes := AConfig.Http.MaxHeaderBytes;
   Result.ShutdownDrainMilliseconds := AConfig.Limits.ShutdownDrainTimeoutMs;
   Result.UseTls := True;
-  Result.Tls := Result.Tls.WithCertificateFile(
-    string(AConfig.Http.Tls.ServerCertificateFile))
-    .WithKeyFile(string(AConfig.Http.Tls.PrivateKeyFile))
-    .WithClientCertMode(ccmRequired)
-    .WithClientCaFile(string(AConfig.Http.Tls.ClientCaFile))
-    .WithClientCertPrincipal(ccpNone);
+  Result.CertificateFile := string(AConfig.Http.Tls.ServerCertificateFile);
+  Result.KeyFile := string(AConfig.Http.Tls.PrivateKeyFile);
+  Result.ClientCaFile := string(AConfig.Http.Tls.ClientCaFile);
+  Result.RequireClientCertificate := True;
 end;
 
 function RuntimeHttpServerFactory(const Handler: IOpcHttpHandler;

@@ -22,7 +22,7 @@ type
     procedure TestResponseStatusMapping;
   end;
 implementation
-uses SysUtils, Http2Server, Opc.Transport.Http.Protocol;
+uses SysUtils, Http2.Server, Opc.Transport.Http.Protocol;
 
 function H(const AName, AValue: string): THttpHeaderField;
 begin Result.Name := AName; Result.Value := AValue; Result.Sensitive := False; end;

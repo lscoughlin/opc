@@ -10,7 +10,7 @@ notes:
 unit Opc.Transport.Http.Protocol;
 {$mode delphi}{$H+}
 interface
-uses SysUtils, fpjson, Http2Server, Opc.Core.Types;
+uses SysUtils, fpjson, Http2.Server, Opc.Core.Types;
 type
   EHttpMcpError = class(Exception)
     Status, RpcCode: Integer;

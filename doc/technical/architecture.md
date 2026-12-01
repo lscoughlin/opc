@@ -65,7 +65,7 @@ read-only. Bundle directories remain unchanged for the lifetime of a reader.
 ## Builder data flow
 
 The native builder also produces runtime configuration from a verified bundle.
-Its NodePusher 0.2.0 writer emits JSON tokens directly into a string sink.
+Its NodePusher 0.3.0 writer emits JSON tokens directly into a string sink.
 This path does not construct an intermediate JSON tree.
 Bundle operations and serving require no Python. Python tools belong to build
 setup and the development test harness.
@@ -119,7 +119,8 @@ version sources and digests.
 
 The stdio adapter owns framing and output writes. Worker references retain
 its dispatcher and authorization context until their calls finish. The HTTP
-adapter uses the public http2server facade for HTTP/1.1, HTTP/2, TLS, and SSE.
+adapter uses the public http2components server facade for HTTP/1.1, HTTP/2, TLS,
+and SSE. The OpenSSL provider of that library supplies TLS.
 Detached workers retain their session, authorization, and dispatcher state.
 Bounded queues apply backpressure. Deadline expiry cancels work and closes a
 stalled detached stream.

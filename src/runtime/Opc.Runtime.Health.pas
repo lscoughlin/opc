@@ -10,7 +10,7 @@ notes:
 unit Opc.Runtime.Health;
 {$mode delphi}{$H+}{$interfaces com}
 interface
-uses Http2Server, Opc.Runtime.Lifecycle, Opc.Transport.Http;
+uses Http2.Server, Opc.Runtime.Lifecycle, Opc.Transport.Http;
 function CreateRuntimeHealthHandler(const Handler: IOpcHttpHandler;
   const Policy: IHttpRequestPolicy; const Lifecycle: IRuntimeLifecycle): IOpcHttpHandler;
 implementation

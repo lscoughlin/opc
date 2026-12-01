@@ -52,7 +52,7 @@ bundle identity, root selection, model and tokenizer requirements, record
 counts, unresolved local links, and reader compatibility.
 
 The `runtime-config` command verifies an existing bundle and writes a stdio
-runtime configuration as JSON on stdout. NodePusher 0.2.0 writes the
+runtime configuration as JSON on stdout. NodePusher 0.3.0 writes the
 configuration through a streaming string sink with two-space indentation. `--bundle PATH` identifies the
 bundle. `--model-directory PATH` selects the local model directory, or
 `--text-only` selects an explicit configuration without models. The two

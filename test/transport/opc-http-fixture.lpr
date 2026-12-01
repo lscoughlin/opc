@@ -9,7 +9,7 @@ notes:
 }
 program opc_http_fixture;
 {$mode delphi}{$H+}{$interfaces com}
-uses cthreads, SysUtils, Http2Server, Opc.Core.Types, Opc.Core.Interfaces,
+uses cthreads, SysUtils, Http2.Server, Opc.Core.Types, Opc.Core.Interfaces,
   Opc.Mcp.Dispatcher, Opc.Transport.Http, Opc.Transport.Http.Server, Mcp.FakeServices;
 type
   TFixtureIdentity = class(TInterfacedObject, IAuthorizationContext)

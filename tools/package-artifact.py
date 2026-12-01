@@ -18,7 +18,7 @@ from typing import NoReturn
 ROOT = Path(__file__).resolve().parent.parent
 NOTICE_NAMES = (
     "NodePusher-LICENSE",
-    "http2server-LICENSE", "mORMot2-LICENCE.md", "openssl-LICENSE.txt",
+    "http2components-LICENSE", "mORMot2-LICENCE.md", "openssl-LICENSE.txt",
     "sqlite-blessing.txt", "libyaml-LICENSE", "cmark-COPYING",
     "onnxruntime-LICENSE", "USearch-LICENSE", "utf8proc-LICENSE.md",
     "model-Apache-2.0.txt",
