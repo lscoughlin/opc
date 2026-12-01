@@ -38,7 +38,7 @@ is version 2.21.0 at commit
 `fd6279af6bc205baab1e0ad48651cc0f875cdb7d`. Each source tree matches its
 tracked manifest.
 
-SQLite 3.54.1, LibYAML 0.2.5, and OpenSSL 3.5.9 use exact local arm64-darwin
+SQLite 3.54.1, LibYAML 0.2.7, and OpenSSL 3.5.9 use exact local arm64-darwin
 library digests. Their source archive digests and license identifiers are
 also in `deps.lock`. Native host checks reject other platforms or changed
 library files. Linux native library checks are not yet verified.

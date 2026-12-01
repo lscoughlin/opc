@@ -83,10 +83,10 @@ native:
     build_flags: Homebrew bottle; build flags are not available in the installed receipt
     abi_probe: FTS5 virtual table, prepared statement, finalization, and error cleanup passed
   libyaml:
-    version: 0.2.5
-    source: https://github.com/yaml/libyaml/archive/refs/tags/0.2.5.tar.gz
-    source_sha256: fa240dbf262be053f3898006d502d514936c818e422afdcf33921c63bed9bf2e
-    installed_library_sha256: 8d6a60c8d8b91810f60e3fa1094d8c01fe79dad0f787fce8c1dbd59cccee99bb
+    version: 0.2.7
+    source: https://github.com/yaml/libyaml/archive/refs/tags/0.2.7.tar.gz
+    source_sha256: 7f76964485c67dc4e1537fdfd4ad5c8772bcef501c5451b617e43f831034994e
+    installed_library_sha256: 6e7ce658aa5278da4fafe3765003bfc1f1c2f2d9153986cf3f558c1fcaaeebfe
     license: MIT
     notice: build/dependencies/notices/libyaml-LICENSE
     host_architecture: arm64-darwin
