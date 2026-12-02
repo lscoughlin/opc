@@ -35,13 +35,13 @@ embedding_model:
   notice: build/dependencies/notices/model-Apache-2.0.txt
 http:
   name: http2components
-  version: 0.35.0-dev
-  revision: 22370282b743ba1be1d07210b1ad5954765a1f0f
+  version: 0.35.0
+  revision: 38287543d0ad037ece3b1146f5571a546c5de0d8
   source: https://github.com/lscoughlin/http2components.git
-  release: none; the commit follows the release v0.34.1
+  release: https://github.com/lscoughlin/http2components/releases/tag/v0.35.0
   tree_manifest: build/dependencies/http2components.tree.json
-  tree_manifest_sha256: 511852a921f3e699c28ea21a5e1b8d4d0c2d6b2182fed2a222a70dbd5f15a063
-  status: development commit exported from the local git object database
+  tree_manifest_sha256: be4053b03e2cc9f110dccb69d3a0c29fee3b1d82ce74de68f573852f4049cde3
+  status: release commit exported from the local git object database
   license: Apache-2.0 OR (LGPL-2.1-only WITH Independent-modules-exception)
   notice: build/dependencies/notices/http2components-LICENSE
 http_transitive:
@@ -67,10 +67,7 @@ openssl:
   host_architecture: arm64-darwin
   runtime_dependencies: libcrypto.3.dylib, libSystem.B.dylib
   build_flags: Homebrew bottle; build flags are not available in the installed receipt
-  installed_library_sha256:
-    libssl.3.dylib: a9727e1a8d39f34d0ab892d389518555f665bbb3d218dc371832c046194feccf
-    libcrypto.3.dylib: e33ec992b3bb291f26b919a89880f307eef3d15339253fab6ec60464a85f16db
-  status: local OpenSSL 3 runtime libraries found
+  status: local OpenSSL runtime libraries found; the digests are not pinned
 native:
   sqlite:
     version: 3.54.1

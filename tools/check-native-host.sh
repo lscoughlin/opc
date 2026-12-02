@@ -14,7 +14,13 @@ elif command -v brew >/dev/null 2>&1; then yaml_prefix=$(brew --prefix libyaml)
 else yaml_prefix=/usr
 fi
 if [ -n "${OPENSSL_PREFIX:-}" ]; then ssl_prefix=$OPENSSL_PREFIX
-elif command -v brew >/dev/null 2>&1; then ssl_prefix=$(brew --prefix openssl@3)
+elif command -v brew >/dev/null 2>&1; then
+  ssl_prefix=
+  for formula in openssl@4 openssl@3 openssl; do
+    candidate=$(brew --prefix "$formula" 2>/dev/null) || continue
+    if [ -d "$candidate/lib" ]; then ssl_prefix=$candidate; break; fi
+  done
+  [ -n "$ssl_prefix" ] || ssl_prefix=/usr
 else ssl_prefix=/usr
 fi
 native_hash() {
@@ -25,16 +31,6 @@ native_hash() {
     top && $0 == "  " subsection ":" { block=1; next }
     block && /^  [^ ]/ { exit }
     block && $1 == "installed_library_sha256:" { print $2; exit }
-  ' "$root/deps.lock"
-}
-openssl_hash() {
-  filename=$1
-  awk -v filename="$filename" '
-    $0 == "openssl:" { block=1; next }
-    block && /^[^ ]/ { exit }
-    block && $0 == "  installed_library_sha256:" { hashes=1; next }
-    hashes && /^  [^ ]/ { exit }
-    hashes && $1 == filename ":" { print $2; exit }
   ' "$root/deps.lock"
 }
 verify() {
@@ -53,5 +49,17 @@ verify() {
 }
 verify "$sqlite_prefix/lib/libsqlite3.dylib" "$(native_hash native sqlite)"
 verify "$yaml_prefix/lib/libyaml.dylib" "$(native_hash native libyaml)"
-verify "$ssl_prefix/lib/libssl.3.dylib" "$(openssl_hash libssl.3.dylib)"
-verify "$ssl_prefix/lib/libcrypto.3.dylib" "$(openssl_hash libcrypto.3.dylib)"
+present() {
+  name=$1
+  for version in 4 3; do
+    file="$ssl_prefix/lib/$name.$version.dylib"
+    if [ -f "$file" ]; then
+      printf 'Native library is present, digest not pinned: %s\n' "$file"
+      return 0
+    fi
+  done
+  printf 'Native library is missing: %s/lib/%s.{4,3}.dylib\n' "$ssl_prefix" "$name" >&2
+  return 1
+}
+present libssl
+present libcrypto

@@ -25,9 +25,8 @@ flags are in `deps.lock`. Tracked file manifests are in
 `build/dependencies/notices/`. The staged source trees are local cache data
 under `third_party/`. The ordinary build targets do not fetch files.
 
-The pinned Pascal source trees are http2components at the
-development commit `22370282b743ba1be1d07210b1ad5954765a1f0f` (version 0.35.0, after
-the release 0.34.1) and mORMot2 at revision
+The pinned Pascal source trees are http2components 0.35.0 at commit
+`38287543d0ad037ece3b1146f5571a546c5de0d8` and mORMot2 at revision
 `b2b195da1e0580058672a88620ef71bb47283eb1`. Their source tree manifests
 match the tracked digests. The build uses the common, server, and OpenSSL
 provider units of http2components. Two unit tests write temporary
@@ -43,8 +42,9 @@ is version 2.21.0 at commit
 `fd6279af6bc205baab1e0ad48651cc0f875cdb7d`. Each source tree matches its
 tracked manifest.
 
-SQLite 3.54.1, LibYAML 0.2.7, and OpenSSL 3.5.9 use exact local arm64-darwin
-library digests. Their source archive digests and license identifiers are
+SQLite 3.54.1 and LibYAML 0.2.7 use exact local arm64-darwin library
+digests. The OpenSSL libraries have no pinned digest. The host check
+requires only that `libssl` and `libcrypto` of version 4 or 3 exist. Their source archive digests and license identifiers are
 also in `deps.lock`. Native host checks reject other platforms or changed
 library files. Linux native library checks are not yet verified.
 

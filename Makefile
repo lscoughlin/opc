@@ -6,6 +6,8 @@ FPC_PATH := $(shell command -v "$(FPC)" 2>/dev/null)
 SQLITE_PREFIX ?=
 SQLITE_LIBRARY_PATH ?= $(shell SQLITE_PREFIX="$(SQLITE_PREFIX)" tools/native-library-path.sh sqlite 2>/dev/null)
 USEARCH_LIBRARY_PATH ?= $(shell tools/native-library-path.sh usearch 2>/dev/null)
+OPENSSL_LIBPATH ?= $(shell tools/native-library-path.sh openssl 2>/dev/null)
+export OPENSSL_LIBPATH
 LIBYAML_PREFIX ?= $(shell if command -v brew >/dev/null 2>&1; then brew --prefix libyaml; else printf /usr; fi)
 BUILD_MODE ?= Debug
 TARGET_CPU := $(shell "$(FPC)" -iTP 2>/dev/null)

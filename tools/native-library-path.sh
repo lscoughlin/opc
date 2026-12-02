@@ -33,7 +33,23 @@ case "$name" in
     printf '%s/%s\n' "$directory" "$(basename -- "$path")"
     exit 0
     ;;
-  *) printf '%s\n' 'Usage: tools/native-library-path.sh sqlite|usearch' >&2; exit 64 ;;
+  openssl)
+    if [ -n "${OPENSSL_LIBPATH:-}" ]; then printf '%s\n' "$OPENSSL_LIBPATH"; exit 0; fi
+    prefix=${OPENSSL_PREFIX:-}
+    if [ -z "$prefix" ] && command -v brew >/dev/null 2>&1; then
+      for formula in openssl@4 openssl@3 openssl; do
+        candidate=$(brew --prefix "$formula" 2>/dev/null) || continue
+        if [ -d "$candidate/lib" ]; then prefix=$candidate; break; fi
+      done
+    fi
+    if [ -z "$prefix" ] || [ ! -d "$prefix/lib" ]; then
+      printf '%s\n' 'Set OPENSSL_LIBPATH or OPENSSL_PREFIX.' >&2
+      exit 1
+    fi
+    printf '%s/lib\n' "$prefix"
+    exit 0
+    ;;
+  *) printf '%s\n' 'Usage: tools/native-library-path.sh sqlite|usearch|openssl' >&2; exit 64 ;;
 esac
 if [ ! -f "$path" ]; then
   printf 'SQLite library is missing: %s\n' "$path" >&2
