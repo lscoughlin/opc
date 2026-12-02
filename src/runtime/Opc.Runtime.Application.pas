@@ -72,7 +72,7 @@ begin
   try
     Options := ParseServiceOptions(Arguments);
     if Options.ShowHelp then begin WriteLn(StdErr,ServiceUsage); Exit; end;
-    if Options.ShowVersion then begin WriteLn(StdErr,'opc-mcp 0.12.0'); Exit; end;
+    if Options.ShowVersion then begin WriteLn(StdErr,'opc-mcp 0.13.0-dev'); Exit; end;
     Config := LoadRuntimeConfig(Options.ConfigPath); ApplyOptions(Config,Options);
     { Listener policy and limits fail before expensive asset loading. }
     if Config.Transport in [rtHttp,rtBoth] then begin

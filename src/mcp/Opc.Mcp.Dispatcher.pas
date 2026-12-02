@@ -268,7 +268,7 @@ begin
     finally Session.FLock.Release; end;
     Result := TJSONObject.Create(['protocolVersion',MCP_2025,
       'capabilities',TJSONObject.Create(['tools',TJSONObject.Create]),
-      'serverInfo',TJSONObject.Create(['name','opc-mcp','version','0.12.0'])]);
+      'serverInfo',TJSONObject.Create(['name','opc-mcp','version','0.13.0-dev'])]);
     Exit;
   end;
   if Method = 'server/discover' then begin
