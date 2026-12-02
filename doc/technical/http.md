@@ -15,7 +15,7 @@ invariants:
 # HTTP adapter
 
 The HTTP adapter uses the public `Http2.Server` facade from the pinned
-http2components 0.34.1 library. The listener factory reads the PEM files
+http2components development commit 2237028 (version 0.35.0). The listener factory reads the PEM files
 and builds an OpenSSL TLS context. One handler serves `/mcp` through HTTP/1.1 and HTTP/2.
 The listener factory applies body, header, active-request, and queue limits
 to both transports. A policy supplies the authenticated identity for each

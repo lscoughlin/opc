@@ -25,8 +25,9 @@ flags are in `deps.lock`. Tracked file manifests are in
 `build/dependencies/notices/`. The staged source trees are local cache data
 under `third_party/`. The ordinary build targets do not fetch files.
 
-The pinned Pascal source trees are http2components 0.34.1 at commit
-`a6c8db79c5b5811ca9362575b9a9a11e97c0d35e` and mORMot2 at revision
+The pinned Pascal source trees are http2components at the
+development commit `22370282b743ba1be1d07210b1ad5954765a1f0f` (version 0.35.0, after
+the release 0.34.1) and mORMot2 at revision
 `b2b195da1e0580058672a88620ef71bb47283eb1`. Their source tree manifests
 match the tracked digests. The build uses the common, server, and OpenSSL
 provider units of http2components. Two unit tests write temporary

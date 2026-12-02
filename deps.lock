@@ -35,13 +35,13 @@ embedding_model:
   notice: build/dependencies/notices/model-Apache-2.0.txt
 http:
   name: http2components
-  version: 0.34.1
-  revision: a6c8db79c5b5811ca9362575b9a9a11e97c0d35e
+  version: 0.35.0-dev
+  revision: 22370282b743ba1be1d07210b1ad5954765a1f0f
   source: https://github.com/lscoughlin/http2components.git
-  release: https://github.com/lscoughlin/http2components/releases/tag/v0.34.1
+  release: none; the commit follows the release v0.34.1
   tree_manifest: build/dependencies/http2components.tree.json
-  tree_manifest_sha256: 8b5a5a679e9629e9e4f93ffba01b84e9782d2cff4251d436682f5a2da3881bd2
-  status: release commit exported from the local git object database
+  tree_manifest_sha256: 511852a921f3e699c28ea21a5e1b8d4d0c2d6b2182fed2a222a70dbd5f15a063
+  status: development commit exported from the local git object database
   license: Apache-2.0 OR (LGPL-2.1-only WITH Independent-modules-exception)
   notice: build/dependencies/notices/http2components-LICENSE
 http_transitive:
